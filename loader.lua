@@ -11,7 +11,7 @@ end
 
 _G.C = {}
 
-local BASE = "https://raw.githubusercontent.com/Nothing5211/XXOO/refs/heads/Criminality/"
+local BASE = "https://raw.githubusercontent.com/Nothing5211/Exclusive/3662088421/"
 
 local function load_module(name)
     local url = BASE .. name .. ".lua"
