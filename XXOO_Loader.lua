@@ -57,8 +57,7 @@ if okIdx and type(rawIdx) == "string" and #rawIdx > 10 then
 end
 if #scripts == 0 then
     scripts = {
-        { Id = "demo1", Name = "示例脚本 1", Desc = "示例（未配置真实脚本）", Url = "" },
-        { Id = "demo2", Name = "示例脚本 2", Desc = "示例（未配置真实脚本）", Url = "" },
+        { Id = "jnkie1", Name = "XXOO 主脚本", Desc = "JnkIE 脚本", Url = "https://api.jnkie.com/api/v1/luascripts/public/a1e27bf590451002ab741a81b06f35798e7d3731b9339d1ce45dceecb680e1d9/download", Type = "jnkie" },
     }
 end
 
