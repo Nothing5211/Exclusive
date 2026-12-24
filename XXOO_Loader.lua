@@ -1,5 +1,5 @@
-local LIB_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/refs/heads/main/XXOO_WindUI_Single.lua"
-local INDEX_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/refs/heads/main/scripts.json"
+local LIB_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/XXOO_WindUI_Single.lua"
+local INDEX_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/scripts.json"
 
 local Loader = { screens = {}, conns = {}, tasks = {}, drawings = {}, globals = {} }
 local WindUI, Layer
