@@ -100,7 +100,10 @@ Layer.Splash(nil, {
         local function selectScript(s)
             selected = s
             for id, btn in pairs(cardButtons) do
-                btn.BackgroundColor3 = (id == s.Id) and Color3.fromRGB(88, 132, 255) or Color3.fromRGB(30, 34, 46)
+                local bf = btn and btn.ButtonFrame
+                if bf and bf.Highlight then
+                    pcall(function() bf.Highlight(id == s.Id) end)
+                end
             end
         end
 
