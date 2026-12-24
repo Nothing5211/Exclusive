@@ -121,11 +121,18 @@ Layer.Splash(nil, {
                 end
                 local stype = selected.Type or "raw"
                 if stype == "jnkie" then
-                    local key = getgenv().SCRIPT_KEY
+                    local key = nil
+                    local ki = Loader.keyInput
+                    if ki and (ki.GetValue or ki._value) then
+                        local okv, kv = pcall(function() return ki.GetValue and ki:GetValue() or ki._value end)
+                        if okv and type(kv) == "string" and kv ~= "" then key = kv end
+                    end
+                    key = key or getgenv().SCRIPT_KEY or getgenv().__XXOO_LOADER_KEY
                     if type(key) ~= "string" or key == "" then
                         WindUI:Notify({ Title = "XXOO", Content = "请先在「设置」里填写密钥", Duration = 3 })
                         return
                     end
+                    getgenv().SCRIPT_KEY = key
                 end
 
                 local okSrc, src = pcall(function() return game:HttpGet(selected.Url, true) end)
@@ -149,16 +156,21 @@ Layer.Splash(nil, {
         local setTab = win:Tab({ Title = "设置" })
         local setSec = setTab:Section({ Title = "密钥", Opened = true })
         local savedKey = getgenv().__XXOO_LOADER_KEY or getgenv().SCRIPT_KEY or ""
-        setSec:TextInput({
+        local keyInput = setSec:TextInput({
             Title = "密钥（JnkIE）",
             Placeholder = "输入密钥",
             Default = savedKey,
+            OnChanged = function(v)
+                getgenv().__XXOO_LOADER_KEY = v
+                if v ~= "" then getgenv().SCRIPT_KEY = v end
+            end,
             Callback = function(v)
                 getgenv().SCRIPT_KEY = v
                 getgenv().__XXOO_LOADER_KEY = v
                 WindUI:Notify({ Title = "XXOO", Content = "密钥已保存", Duration = 2 })
             end,
         })
+        Loader.keyInput = keyInput
         local setSec2 = setTab:Section({ Title = "界面", Opened = true })
         setSec2:Button({ Title = "一键关闭（完全清理加载器）", Callback = function()
             cleanup()
