@@ -40566,7 +40566,12 @@ local __XXOO_Layer = (function(WindUI)
                     pcall(function() task.cancel(dotTask) end)
                     pcall(function() sg:Destroy() end)
                     if window and opts.ShowWindow ~= false then pcall(function() window:Open() end) end
-                    if opts.OnComplete then pcall(opts.OnComplete) end
+                end)
+                task.delay(0.55, function()
+                    if opts.OnComplete then
+                        local oke, erre = pcall(opts.OnComplete)
+                        if not oke then warn("[XXOO_ThemeLayer] OnComplete error: " .. tostring(erre)) end
+                    end
                 end)
             end)
         end
