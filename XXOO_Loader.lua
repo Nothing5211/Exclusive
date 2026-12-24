@@ -156,7 +156,7 @@ Layer.Splash(nil, {
         local setTab = win:Tab({ Title = "设置" })
         local setSec = setTab:Section({ Title = "密钥", Opened = true })
         local savedKey = getgenv().__XXOO_LOADER_KEY or getgenv().SCRIPT_KEY or ""
-        local keyInput = setSec:TextInput({
+        local keyInput = setSec:Input({
             Title = "密钥（JnkIE）",
             Placeholder = "输入密钥",
             Default = savedKey,
