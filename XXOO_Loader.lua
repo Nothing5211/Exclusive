@@ -1,77 +1,118 @@
-local LIB_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/XXOO_WindUI_Single.lua"
-local INDEX_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/scripts.json"
-
-local Loader = { screens = {}, conns = {}, tasks = {}, drawings = {}, globals = {} }
-local WindUI, Layer
-
-local function cleanup()
-    print("[DBG-C] conns")
-    for _, c in ipairs(Loader.conns) do pcall(function() c:Disconnect() end) end
-    Loader.conns = {}
-    print("[DBG-C] tasks")
-    for _, t in ipairs(Loader.tasks) do pcall(function() task.cancel(t) end) end
-    Loader.tasks = {}
-    print("[DBG-C] drawings")
-    for _, d in ipairs(Loader.drawings) do pcall(function() d:Remove() end) end
-    Loader.drawings = {}
-    print("[DBG-C] screens")
-    for _, s in ipairs(Loader.screens) do pcall(function() s:Destroy() end) end
-    Loader.screens = {}
-    print("[DBG-C] windui")
-    if WindUI then
-        for _, gui in ipairs({ WindUI.ScreenGui, WindUI.NotificationGui, WindUI.DropdownGui, WindUI.TooltipGui }) do
-            pcall(function() if gui then gui:Destroy() end end)
-        end
-        print("[DBG-C] windui window")
-        if WindUI.Window and WindUI.Window.Destroy then task.spawn(function() pcall(function() WindUI.Window:Destroy() end) end) end
-    end
-    print("[DBG-C] globals")
-    for k in pairs(Loader.globals) do _G[k] = nil end
-    Loader.globals = {}
-    print("[DBG-C] done")
+-- 9002e986
+local K=191
+local S=7
+local function D(c)
+local x=bit32.bor(bit32.rshift(bit32.band(c,255),S),bit32.lshift(bit32.band(c,255),8-S))
+return bit32.band(bit32.bxor(x,K),255)
+end
+local function E(s)
+local o={}
+local i=1
+local L=#s
+while i<=L do
+local c=s:byte(i)
+if c==92 then
+local n=0
+i=i+1
+while i<=L do
+local d=s:byte(i)
+if d>=48 and d<=57 then
+n=n*10+(d-48)
+i=i+1
+else
+break
+end
+end
+o[#o+1]=string.char(D(n))
+else
+o[#o+1]=string.char(D(c))
+i=i+1
+end
+end
+return table.concat(o)
 end
 
-local ok, source = pcall(function() return game:HttpGet(LIB_URL, true) end)
-if not ok or type(source) ~= "string" or #source < 1000 then
-    warn("[XXOO_Loader] 拉取 UI 库失败: " .. tostring(source))
+local v1 = E("\235\229\229\231\102\194\72\72\230\111\100\200\108\107\229\235\101\238\101\102\109\230\110\104\232\229\109\232\229\200\110\104\105\72\248\104\229\235\107\232\108\69\198\71\71\72\125\227\110\233\101\102\107\228\109\72\105\111\107\232\72\243\243\120\120\112\116\107\232\237\117\123\112\118\107\232\108\233\109\200\233\101\111")
+local v2 = E("\235\229\229\231\102\194\72\72\230\111\100\200\108\107\229\235\101\238\101\102\109\230\110\104\232\229\109\232\229\200\110\104\105\72\248\104\229\235\107\232\108\69\198\71\71\72\125\227\110\233\101\102\107\228\109\72\105\111\107\232\72\102\110\230\107\231\229\102\200\234\102\104\232")
+local v3 = { screens = {}, conns = {}, tasks = {}, drawings = {}, globals = {} }
+local v4, v5
+local function v6()
+    print(E("\114\253\254\124\73\126\113\207\110\104\232\232\102"))
+    for v28, v29 in ipairs(v3.conns) do pcall(function() v29:Disconnect() end) end
+    v3.conns = {}
+    print(E("\114\253\254\124\73\126\113\207\229\111\102\106\102"))
+    for v28, v2a in ipairs(v3.tasks) do pcall(function() task.cancel(v2a) end) end
+    v3.tasks = {}
+    print(E("\114\253\254\124\73\126\113\207\237\230\111\100\107\232\108\102"))
+    for v28, v2b in ipairs(v3.drawings) do pcall(function() v2b:Remove() end) end
+    v3.drawings = {}
+    print(E("\114\253\254\124\73\126\113\207\102\110\230\109\109\232\102"))
+    for v28, v2c in ipairs(v3.screens) do pcall(function() v2c:Destroy() end) end
+    v3.screens = {}
+    print(E("\114\253\254\124\73\126\113\207\100\107\232\237\101\107"))
+    if v4 then
+        for v28, v2d in ipairs({ v4.ScreenGui, v4.NotificationGui, v4.DropdownGui, v4.TooltipGui }) do
+            pcall(function() if v2d then v2d:Destroy() end end)
+        end
+        print(E("\114\253\254\124\73\126\113\207\100\107\232\237\101\107\207\100\107\232\237\104\100"))
+        if v4.Window and v4.Window.Destroy then task.spawn(function() pcall(function() v4.Window:Destroy() end) end) end
+    end
+    print(E("\114\253\254\124\73\126\113\207\108\233\104\238\111\233\102"))
+    for v2e in pairs(v3.globals) do _G[v2e] = nil end
+    v3.globals = {}
+    print(E("\114\253\254\124\73\126\113\207\237\104\232\109"))
+end
+local v7, v8 = pcall(function() return game:HttpGet(v1, true) end)
+if not v7 or type(v8) ~= E("\102\229\230\107\232\108") or #v8 < 1000 then
+    warn(E("\114\243\243\120\120\112\249\104\111\237\109\230\113\207\172\26\27\45\24\148\207\117\123\207\45\130\22\45\141\7\171\133\13\194\207") .. tostring(v8))
     return
 end
-local fn, err = loadstring(source)
-if not fn then warn("[XXOO_Loader] UI 库编译失败: " .. tostring(err)); return end
-local ok2
-ok2, WindUI = pcall(fn)
-if not ok2 or not WindUI then warn("[XXOO_Loader] UI 库运行失败: " .. tostring(WindUI)); return end
-Layer = WindUI.Layer
-
-local scripts = {}
-local okIdx, rawIdx = pcall(function() return game:HttpGet(INDEX_URL, true) end)
-if okIdx and type(rawIdx) == "string" and #rawIdx > 10 then
-    local okDec, decoded = pcall(function() return game:GetService("HttpService"):JSONDecode(rawIdx) end)
-    if okDec and type(decoded) == "table" then
-        for _, s in ipairs(decoded) do
-            if type(s) == "table" and type(s.Url) == "string" then
-                scripts[#scripts + 1] = {
-                    Id = tostring(s.Id or s.Name or (#scripts + 1)),
-                    Name = tostring(s.Name or ("脚本 " .. (#scripts + 1))),
-                    Desc = tostring(s.Desc or ""),
-                    Url = s.Url,
-                    Type = tostring(s.Type or (string.find(s.Url, "jnkie.com", 1, true) and "jnkie" or "raw")),
-                    Icon = type(s.Icon) == "string" and s.Icon or "",
-                    PlaceId = tonumber(s.PlaceId) or 0,
+local v9, va = loadstring(v8)
+if not v9 then warn(E("\114\243\243\120\120\112\249\104\111\237\109\230\113\207\117\123\207\45\130\22\44\129\148\171\8\23\45\141\7\171\133\13\194\207") .. tostring(va)); return end
+local vb
+vb, v4 = pcall(v9)
+if not vb or not v4 then warn(E("\114\243\243\120\120\112\249\104\111\237\109\230\113\207\117\123\207\45\130\22\171\0\151\171\15\153\45\141\7\171\133\13\194\207") .. tostring(v4)); return end
+v5 = v4.Layer
+local vc = {}
+local vd, ve = pcall(function() return game:HttpGet(v2, true) end)
+if vd and type(ve) == E("\102\229\230\107\232\108") and #ve > 10 then
+    local vf, vg = pcall(function() return game:GetService(E("\251\229\229\231\118\109\230\228\107\110\109")):JSONDecode(ve) end)
+    if vf and type(vg) == E("\229\111\238\233\109") then
+        for v28, v2c in ipairs(vg) do
+            if type(v2c) == E("\229\111\238\233\109") and type(v2c.Url) == E("\102\229\230\107\232\108") then
+                local vh = v2c.Url
+                if vh:sub(1, 4) == E("\238\196\197\194") then
+                    local vi = nil
+                    pcall(function()
+                        if type(v2f) == E("\236\101\232\110\229\107\104\232") then vi = v2f(vh:sub(5))
+                        elseif type(v2g) == E("\236\101\232\110\229\107\104\232") then vi = v2g(vh:sub(5))
+                        elseif type(v2h) == E("\229\111\238\233\109") and type(v2h.decode) == E("\236\101\232\110\229\107\104\232") then vi = v2h.decode(vh:sub(5)) end
+                    end)
+                    if type(vi) == E("\102\229\230\107\232\108") and vi ~= E("") then vh = vi end
+                end
+                v2c = { Id = v2c.Id, Name = v2c.Name, Desc = v2c.Desc, Url = vh, Type = v2c.Type, Icon = v2c.Icon, PlaceId = v2c.PlaceId, UniverseId = v2c.UniverseId }
+                vc[#vc + 1] = {
+                    Id = tostring(v2c.Id or v2c.Name or (#vc + 1)),
+                    Name = tostring(v2c.Name or (E("\171\157\146\172\145\137\207") .. (#vc + 1))),
+                    Desc = tostring(v2c.Desc or E("")),
+                    Url = v2c.Url,
+                    Type = tostring(v2c.Type or (string.find(v2c.Url, E("\234\232\106\107\109\200\110\104\105"), 1, true) and E("\234\232\106\107\109") or E("\230\111\100"))),
+                    Icon = type(v2c.Icon) == E("\102\229\230\107\232\108") and v2c.Icon or E(""),
+                    PlaceId = tonumber(v2c.PlaceId) or 0,
+                    UniverseId = tonumber(v2c.UniverseId) or 0,
                 }
             end
         end
     end
 end
-if #scripts == 0 then
-    scripts = {
-        { Id = "jnkie1", Name = "XXOO 主脚本", Desc = "XO_Key 脚本", Url = "https://api.jnkie.com/api/v1/luascripts/public/a1e27bf590451002ab741a81b06f35798e7d3731b9339d1ce45dceecb680e1d9/download", Type = "jnkie", Icon = "", PlaceId = 0 },
+if #vc == 0 then
+    vc = {
+        { Id = E("\110\230\107\105\107\232\111\233\107\229\99"), Name = E("\44\154\8\44\1\138\43\30\1\45\131\158\40\129\155\126\230\107\105\107\232\111\233\107\229\99\40\129\27"), Desc = E("\125\118\247\207\74\207\171\28\138\44\144\157\40\129\155\234\232\106\107\109\40\129\27"), Url = E("\235\229\229\231\102\194\72\72\111\231\107\200\234\232\106\107\109\200\110\104\105\72\111\231\107\72\228\71\72\233\101\111\102\110\230\107\231\229\102\72\231\101\238\233\107\110\72\198\199\236\198\109\110\236\236\196\198\71\111\238\69\197\236\111\237\109\67\197\110\110\69\69\237\109\110\110\109\238\110\236\198\196\110\68\197\197\110\197\237\111\111\111\69\109\237\198\109\70\69\109\110\109\199\195\69\69\195\196\237\71\197\72\237\104\100\232\233\104\111\237"), Type = E("\234\232\106\107\109"), Icon = E(""), PlaceId = 0, UniverseId = 1494262959 },
     }
 end
-
-local okTheme = pcall(function()
-    WindUI:AddTheme({
-        Name = "XXOO_SkyBlue",
+local vj = pcall(function()
+    v4:AddTheme({
+        Name = E("\243\243\120\120\112\118\106\99\254\233\101\109"),
         Accent = Color3.fromRGB(56, 189, 248),
         Dialog = Color3.fromRGB(224, 242, 254),
         Outline = Color3.fromRGB(125, 211, 252),
@@ -123,288 +164,284 @@ local okTheme = pcall(function()
         Hover = Color3.fromRGB(224, 242, 254),
     })
 end)
-Layer.Splash(nil, {
-    Title = "XXOO",
-    Monogram = "XO",
-    Subtitle = "正在加载脚本加载器",
-    Welcome = "欢迎使用 XXOO",
+v5.Splash(nil, {
+    Title = E("\243\243\120\120"),
+    Monogram = E("\243\120"),
+    Subtitle = E("\172\9\14\45\145\139\45\154\143\171\1\1\171\157\146\172\145\137\45\154\143\171\1\1\45\19\139"),
+    Welcome = E("\172\137\142\171\0\152\173\1\0\44\149\139\207\243\243\120\120"),
     Duration = 2.0,
     ShowWindow = false,
     OnComplete = function()
-        local win = WindUI:CreateWindow({
-            Title = "XXOO_HubLoader",
+        local vk = v4:CreateWindow({
+            Title = E("\243\243\120\120\112\251\101\238\249\104\111\237\109\230"),
             Size = UDim2.fromOffset(560, 440),
-            Theme = "XXOO_SkyBlue",
+            Theme = E("\243\243\120\120\112\118\106\99\254\233\101\109"),
             Transparent = true,
         })
-        Loader.screens[#Loader.screens + 1] = win._screen
-        Loader.globals["XXOO_LOADER"] = true
-
-                                local mainTab = win:Tab({ Title = "主页" })
-        local aboutSec = mainTab:Section({ Title = "关于", Opened = true })
-        local mainSF = mainTab.ContainerFrame and mainTab.ContainerFrame:FindFirstChildOfClass("ScrollingFrame")
-        local aboutContent = mainSF
-        if aboutContent then
-            local authorCard = Instance.new("Frame")
-            authorCard.Name = "XXAuthorCard"
-            authorCard.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
-            authorCard.BorderSizePixel = 0
-            authorCard.Size = UDim2.new(1, 0, 0, 72)
-            authorCard.Parent = aboutContent
-            local ac1 = Instance.new("UICorner"); ac1.CornerRadius = UDim.new(0, 8); ac1.Parent = authorCard
-            local acs = Instance.new("UIStroke"); acs.Color = Color3.fromRGB(125, 211, 252); acs.Thickness = 1.5; acs.Transparency = 0.3; acs.Parent = authorCard
-            local avatar = Instance.new("Frame")
-            avatar.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
-            avatar.BorderSizePixel = 0
-            avatar.Size = UDim2.new(0, 48, 0, 48)
-            avatar.Position = UDim2.new(0, 12, 0.5, -24)
-            avatar.Parent = authorCard
-            local avc = Instance.new("UICorner"); avc.CornerRadius = UDim.new(1, 0); avc.Parent = avatar
-            local avt = Instance.new("TextLabel")
-            avt.BackgroundTransparency = 1
-            avt.Size = UDim2.new(1, 0, 1, 0)
-            avt.Text = "N"
-            avt.TextColor3 = Color3.fromRGB(255, 255, 255)
-            avt.TextSize = 22
-            avt.Font = Enum.Font.GothamBold
-            avt.Parent = avatar
-            local authorName = Instance.new("TextLabel")
-            authorName.BackgroundTransparency = 1
-            authorName.Size = UDim2.new(1, -80, 0, 20)
-            authorName.Position = UDim2.new(0, 70, 0, 14)
-            authorName.Text = "XXOO_HubLoader"
-            authorName.TextColor3 = Color3.fromRGB(12, 74, 110)
-            authorName.TextSize = 16
-            authorName.Font = Enum.Font.GothamBold
-            authorName.TextXAlignment = Enum.TextXAlignment.Left
-            authorName.Parent = authorCard
-            local authorDesc = Instance.new("TextLabel")
-            authorDesc.BackgroundTransparency = 1
-            authorDesc.Size = UDim2.new(1, -80, 0, 16)
-            authorDesc.Position = UDim2.new(0, 70, 0, 38)
-            authorDesc.Text = "作者 · Nothing"
-            authorDesc.TextColor3 = Color3.fromRGB(90, 140, 170)
-            authorDesc.TextSize = 12
-            authorDesc.Font = Enum.Font.Gotham
-            authorDesc.TextXAlignment = Enum.TextXAlignment.Left
-            authorDesc.Parent = authorCard
-            local qqCard = Instance.new("Frame")
-            qqCard.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
-            qqCard.BorderSizePixel = 0
-            qqCard.Size = UDim2.new(1, 0, 0, 44)
-            qqCard.Parent = aboutContent
-            local qc = Instance.new("UICorner"); qc.CornerRadius = UDim.new(0, 8); qc.Parent = qqCard
-            local qs = Instance.new("UIStroke"); qs.Color = Color3.fromRGB(125, 211, 252); qs.Thickness = 1; qs.Transparency = 0.4; qs.Parent = qqCard
-            local ql = Instance.new("TextLabel")
-            ql.BackgroundTransparency = 1
-            ql.Size = UDim2.new(1, -20, 1, 0)
-            ql.Position = UDim2.new(0, 10, 0, 0)
-            ql.Text = "QQ群：待定"
-            ql.TextColor3 = Color3.fromRGB(12, 74, 110)
-            ql.TextSize = 12
-            ql.Font = Enum.Font.Gotham
-            ql.TextXAlignment = Enum.TextXAlignment.Left
-            ql.Parent = qqCard
+        v3.screens[#v3.screens + 1] = vk._screen
+        v3.globals[E("\243\243\120\120\112\249\120\127\253\125\246")] = true
+                                local vl = vk:Tab({ Title = E("\173\131\2\43\15\5") })
+        local vm = vl:Section({ Title = E("\45\29\6\173\130\152"), Opened = true })
+        local vn = vl.ContainerFrame and vl.ContainerFrame:FindFirstChildOfClass(E("\118\110\230\104\233\233\107\232\108\252\230\111\105\109"))
+        local vo = vn
+        if vo then
+            local vp = Instance.new(E("\252\230\111\105\109"))
+            vp.Name = E("\243\243\127\101\229\235\104\230\126\111\230\237")
+            vp.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
+            vp.BorderSizePixel = 0
+            vp.Size = UDim2.new(1, 0, 0, 72)
+            vp.Parent = vo
+            local vq = Instance.new(E("\117\123\126\104\230\232\109\230")); vq.CornerRadius = UDim.new(0, 8); vq.Parent = vp
+            local vr = Instance.new(E("\117\123\118\229\230\104\106\109")); vr.Color = Color3.fromRGB(125, 211, 252); vr.Thickness = 1.5; vr.Transparency = 0.3; vr.Parent = vp
+            local vs = Instance.new(E("\252\230\111\105\109"))
+            vs.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
+            vs.BorderSizePixel = 0
+            vs.Size = UDim2.new(0, 48, 0, 48)
+            vs.Position = UDim2.new(0, 12, 0.5, -24)
+            vs.Parent = vp
+            local vt = Instance.new(E("\117\123\126\104\230\232\109\230")); vt.CornerRadius = UDim.new(1, 0); vt.Parent = vs
+            local vu = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+            vu.BackgroundTransparency = 1
+            vu.Size = UDim2.new(1, 0, 1, 0)
+            vu.Text = E("\248")
+            vu.TextColor3 = Color3.fromRGB(255, 255, 255)
+            vu.TextSize = 22
+            vu.Font = Enum.Font.GothamBold
+            vu.Parent = vs
+            local vv = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+            vv.BackgroundTransparency = 1
+            vv.Size = UDim2.new(1, -80, 0, 20)
+            vv.Position = UDim2.new(0, 70, 0, 14)
+            vv.Text = E("\243\243\120\120\112\251\101\238\249\104\111\237\109\230")
+            vv.TextColor3 = Color3.fromRGB(12, 74, 110)
+            vv.TextSize = 16
+            vv.Font = Enum.Font.GothamBold
+            vv.TextXAlignment = Enum.TextXAlignment.Left
+            vv.Parent = vp
+            local vw = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+            vw.BackgroundTransparency = 1
+            vw.Size = UDim2.new(1, -80, 0, 16)
+            vw.Position = UDim2.new(0, 70, 0, 38)
+            vw.Text = E("\173\1\145\171\159\29\207\190\4\207\248\104\229\235\107\232\108")
+            vw.TextColor3 = Color3.fromRGB(90, 140, 170)
+            vw.TextSize = 12
+            vw.Font = Enum.Font.Gotham
+            vw.TextXAlignment = Enum.TextXAlignment.Left
+            vw.Parent = vp
+            local vx = Instance.new(E("\252\230\111\105\109"))
+            vx.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
+            vx.BorderSizePixel = 0
+            vx.Size = UDim2.new(1, 0, 0, 44)
+            vx.Parent = vo
+            local vy = Instance.new(E("\117\123\126\104\230\232\109\230")); vy.CornerRadius = UDim.new(0, 8); vy.Parent = vx
+            local vz = Instance.new(E("\117\123\118\229\230\104\106\109")); vz.Color = Color3.fromRGB(125, 211, 252); vz.Thickness = 1; vz.Transparency = 0.4; vz.Parent = vx
+            local v10 = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+            v10.BackgroundTransparency = 1
+            v10.Size = UDim2.new(1, -20, 1, 0)
+            v10.Position = UDim2.new(0, 10, 0, 0)
+            v10.Text = E("\119\119\44\128\141\40\129\146\45\128\29\45\136\146")
+            v10.TextColor3 = Color3.fromRGB(12, 74, 110)
+            v10.TextSize = 12
+            v10.Font = Enum.Font.Gotham
+            v10.TextXAlignment = Enum.TextXAlignment.Left
+            v10.Parent = vx
         end
-
-local noticeTab = win:Tab({ Title = "公告" })
-        local noticeSec = noticeTab:Section({ Title = "已支持的服务器", Opened = true })
-        noticeSec:Paragraph({ Title = "XXOO 主脚本", Desc = "XO_Key 脚本 · 全 UI 界面示例" })
-        noticeSec:Paragraph({ Title = "更多服务器", Desc = "陆续更新中..." })
-
-        local helpTab = win:Tab({ Title = "使用方式" })
-        local helpSec = helpTab:Section({ Title = "三步使用", Opened = true })
-        helpSec:Paragraph({ Title = "1. 填密钥", Desc = "在「密钥输入」Tab 填入你的 XO_Key" })
-        helpSec:Divider()
-        helpSec:Paragraph({ Title = "2. 选脚本", Desc = "在「服务器选择」Tab 点击要注入的脚本卡片" })
-        helpSec:Divider()
-        helpSec:Paragraph({ Title = "3. 注入", Desc = "点「注入所选」，加载器会自动清理并加载脚本" })
-
-        local keyTab = win:Tab({ Title = "密钥输入" })
-        local keySec = keyTab:Section({ Title = "密钥", Opened = true })
-        local savedKey = getgenv().__XXOO_LOADER_KEY or getgenv().SCRIPT_KEY or ""
-        local keyInput = keySec:Input({
-            Title = "XO_Key",
-            Placeholder = "输入密钥",
-            Default = savedKey,
-            OnChanged = function(v)
-                getgenv().__XXOO_LOADER_KEY = v
-                if v ~= "" then getgenv().SCRIPT_KEY = v end
+local v11 = vk:Tab({ Title = E("\45\29\137\45\23\154") })
+        local v12 = v11:Section({ Title = E("\45\4\134\172\149\8\172\153\31\44\146\157\172\145\25\45\154\15\45\19\139"), Opened = true })
+        v12:Paragraph({ Title = E("\44\154\8\44\1\138\43\30\1\45\131\158\40\129\155\126\230\107\105\107\232\111\233\107\229\99\40\129\27"), Desc = E("\125\118\247\207\74\207\171\28\138\44\144\157\207\190\4\207\44\154\8\44\1\138\44\152\28") })
+        v12:Paragraph({ Title = E("\172\18\133\45\141\146\172\145\25\45\154\15\45\19\139"), Desc = E("\43\19\156\44\2\9\172\18\133\172\148\135\173\131\9\200\200\200") })
+        local v13 = vk:Tab({ Title = E("\173\1\0\44\149\139\172\148\3\45\129\24") })
+        local v14 = v13:Section({ Title = E("\173\131\27\172\9\13\173\1\0\44\149\139"), Opened = true })
+        v14:Paragraph({ Title = E("\71\200\207\45\15\10\45\8\156\43\150\13"), Desc = E("\45\145\139\46\159\153\45\8\156\43\150\13\171\128\22\45\29\13\46\159\25\245\111\238\207\45\15\10\45\29\13\173\1\143\44\146\157\207\243\120\112\122\109\99") })
+        v14:Divider()
+        v14:Paragraph({ Title = E("\198\200\207\43\159\27\171\157\146\172\145\137"), Desc = E("\45\145\139\46\159\153\172\145\25\45\154\15\45\19\139\43\159\27\172\26\11\46\159\25\245\111\238\207\44\158\3\45\28\2\171\140\31\172\6\139\45\29\13\44\146\157\171\157\146\172\145\137\45\25\15\44\27\28") })
+        v14:Divider()
+        v14:Paragraph({ Title = E("\70\200\207\172\6\139\45\29\13"), Desc = E("\44\158\3\46\159\153\172\6\139\45\29\13\172\27\159\43\159\27\46\159\25\40\129\153\45\154\143\171\1\1\45\19\139\173\129\146\171\28\138\45\154\139\172\131\29\44\151\156\45\3\132\45\154\143\171\1\1\171\157\146\172\145\137") })
+        local v15 = vk:Tab({ Title = E("\45\8\156\43\150\13\171\128\22\45\29\13") })
+        local v16 = v15:Section({ Title = E("\45\8\156\43\150\13"), Opened = true })
+        local v17 = getgenv().__XXOO_LOADER_KEY or getgenv().SCRIPT_KEY or E("")
+        local v18 = v16:Input({
+            Title = E("\243\120\112\122\109\99"),
+            Placeholder = E("\171\128\22\45\29\13\45\8\156\43\150\13"),
+            Default = v17,
+            OnChanged = function(v2i)
+                getgenv().__XXOO_LOADER_KEY = v2i
+                if v2i ~= E("") then getgenv().SCRIPT_KEY = v2i end
             end,
-            Callback = function(v)
-                getgenv().SCRIPT_KEY = v
-                getgenv().__XXOO_LOADER_KEY = v
-                WindUI:Notify({ Title = "XXOO", Content = "密钥已保存", Duration = 2 })
+            Callback = function(v2i)
+                getgenv().SCRIPT_KEY = v2i
+                getgenv().__XXOO_LOADER_KEY = v2i
+                v4:Notify({ Title = E("\243\243\120\120"), Content = E("\45\8\156\43\150\13\45\4\134\173\0\17\45\9\147"), Duration = 2 })
             end,
         })
-        Loader.keyInput = keyInput
-
-                                local home = win:Tab({ Title = "服务器选择" })
-        local listSec = home:Section({ Title = "选择要注入的脚本", Opened = true })
-        local selected = nil
-        local cardButtons = {}
-        local function selectScript(sc)
-            selected = sc
-            for id, card in pairs(cardButtons) do
-                local on = (id == sc.Id)
-                local stroke = card:FindFirstChild("XXCardStroke")
-                if stroke then
-                    stroke.Color = on and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(125, 211, 252)
-                    stroke.Thickness = on and 2 or 1
-                    stroke.Transparency = on and 0 or 0.5
+        v3.keyInput = v18
+                                local v19 = vk:Tab({ Title = E("\172\145\25\45\154\15\45\19\139\43\159\27\172\26\11") })
+        local v1a = v19:Section({ Title = E("\43\159\27\172\26\11\171\140\31\172\6\139\45\29\13\44\146\157\171\157\146\172\145\137"), Opened = true })
+        local v1b = nil
+        local v1c = {}
+        local function v1d(v2j)
+            selected = v2j
+            for v2k, v1k in pairs(v1c) do
+                local v1e = (id == v2j.Id)
+                local v1f = v1k:FindFirstChild(E("\243\243\126\111\230\237\118\229\230\104\106\109"))
+                if v1f then
+                    v1f.Color = v1e and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(125, 211, 252)
+                    v1f.Thickness = v1e and 2 or 1
+                    v1f.Transparency = v1e and 0 or 0.5
                 end
-                local badge = card:FindFirstChild("XXCardBadge")
-                if badge then
-                    badge.Text = on and "✓ 已选" or "未选"
-                    badge.TextColor3 = on and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(90, 140, 170)
+                local v1g = v1k:FindFirstChild(E("\243\243\126\111\230\237\254\111\237\108\109"))
+                if v1g then
+                    v1g.Text = v1e and E("\174\145\22\207\45\4\134\43\159\27") or E("\172\145\138\43\159\27")
+                    v1g.TextColor3 = v1e and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(90, 140, 170)
                 end
             end
         end
-
-        local homeSF = home.ContainerFrame and home.ContainerFrame:FindFirstChildOfClass("ScrollingFrame")
-        local listContent = homeSF
-        print("[DBG] listContent=", tostring(listContent ~= nil), "scripts=", #scripts)
-        local created = 0
-        for _, sc in ipairs(scripts) do
-            if listContent then
-                created = created + 1
-                local card = Instance.new("Frame")
-                card.Name = "XXCard_" .. tostring(sc.Id)
-                card.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
-                card.BorderSizePixel = 0
-                card.Size = UDim2.new(1, 0, 0, 56)
-                card.Parent = listContent
-                local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 8); cc.Parent = card
-                local stroke = Instance.new("UIStroke"); stroke.Name = "XXCardStroke"; stroke.Color = Color3.fromRGB(125, 211, 252); stroke.Thickness = 1; stroke.Transparency = 0.5; stroke.Parent = card
-                local iconBox = Instance.new("Frame")
-                iconBox.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
-                iconBox.BorderSizePixel = 0
-                iconBox.Size = UDim2.new(0, 40, 0, 40)
-                iconBox.Position = UDim2.new(0, 8, 0.5, -20)
-                iconBox.Parent = card
-                local ic = Instance.new("UICorner"); ic.CornerRadius = UDim.new(0, 8); ic.Parent = iconBox
-                local imgUrl = ""
-                if type(sc.Icon) == "string" and sc.Icon ~= "" then imgUrl = sc.Icon
-                elseif tonumber(sc.PlaceId) and tonumber(sc.PlaceId) > 0 then imgUrl = "rbxthumb://type=GameIcon&id=" .. tostring(sc.PlaceId) .. "&w=150&h=150" end
-                if imgUrl ~= "" then
-                    local img = Instance.new("ImageLabel")
-                    img.BackgroundTransparency = 1
-                    img.Size = UDim2.new(1, 0, 1, 0)
-                    img.Image = imgUrl
-                    img.ScaleType = Enum.ScaleType.Crop
-                    img.Parent = iconBox
-                    local ic2 = Instance.new("UICorner"); ic2.CornerRadius = UDim.new(0, 8); ic2.Parent = img
-                    iconBox.BackgroundTransparency = 1
+        local v1h = v19.ContainerFrame and v19.ContainerFrame:FindFirstChildOfClass(E("\118\110\230\104\233\233\107\232\108\252\230\111\105\109"))
+        local v1i = v1h
+        print(E("\114\253\254\124\113\207\233\107\102\229\126\104\232\229\109\232\229\65"), tostring(v1i ~= nil), E("\102\110\230\107\231\229\102\65"), #vc)
+        local v1j = 0
+        for v28, v2j in ipairs(vc) do
+            if v1i then
+                created = v1j + 1
+                local v1k = Instance.new(E("\252\230\111\105\109"))
+                v1k.Name = E("\243\243\126\111\230\237\112") .. tostring(v2j.Id)
+                v1k.BackgroundColor3 = Color3.fromRGB(224, 242, 254)
+                v1k.BorderSizePixel = 0
+                v1k.Size = UDim2.new(1, 0, 0, 56)
+                v1k.Parent = v1i
+                local v1l = Instance.new(E("\117\123\126\104\230\232\109\230")); v1l.CornerRadius = UDim.new(0, 8); v1l.Parent = v1k
+                local v1f = Instance.new(E("\117\123\118\229\230\104\106\109")); v1f.Name = E("\243\243\126\111\230\237\118\229\230\104\106\109"); v1f.Color = Color3.fromRGB(125, 211, 252); v1f.Thickness = 1; v1f.Transparency = 0.5; v1f.Parent = v1k
+                local v1m = Instance.new(E("\252\230\111\105\109"))
+                v1m.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
+                v1m.BorderSizePixel = 0
+                v1m.Size = UDim2.new(0, 40, 0, 40)
+                v1m.Position = UDim2.new(0, 8, 0.5, -20)
+                v1m.Parent = v1k
+                local v1n = Instance.new(E("\117\123\126\104\230\232\109\230")); v1n.CornerRadius = UDim.new(0, 8); v1n.Parent = v1m
+                local v1o = E("")
+                if type(v2j.Icon) == E("\102\229\230\107\232\108") and v2j.Icon ~= E("") then imgUrl = v2j.Icon
+                elseif tonumber(v2j.PlaceId) and tonumber(v2j.PlaceId) > 0 then imgUrl = E("\230\238\227\229\235\101\105\238\194\72\72\229\99\231\109\65\124\111\105\109\123\110\104\232\204\107\237\65") .. tostring(v2j.PlaceId) .. E("\204\100\65\71\69\199\204\235\65\71\69\199")
+                elseif tonumber(v2j.UniverseId) and tonumber(v2j.UniverseId) > 0 then
+                    local v1p, bodyU = pcall(function() return game:HttpGet(E("\235\229\229\231\102\194\72\72\229\235\101\105\238\232\111\107\233\102\200\230\104\238\233\104\227\200\110\104\105\72\228\71\72\108\111\105\109\102\72\107\110\104\232\102\64\101\232\107\228\109\230\102\109\123\237\102\65") .. tostring(v2j.UniverseId) .. E("\204\230\109\229\101\230\232\247\104\233\107\110\99\65\247\233\111\110\109\251\104\233\237\109\230\204\102\107\226\109\65\71\69\199\227\71\69\199\204\236\104\230\105\111\229\65\247\232\108\204\107\102\126\107\230\110\101\233\111\230\65\236\111\233\102\109"), true) end)
+                    if v1p and type(v2l) == E("\102\229\230\107\232\108") then
+                        local v1q, dataU = pcall(function() return game:GetService(E("\251\229\229\231\118\109\230\228\107\110\109")):JSONDecode(v2l) end)
+                        if v1q and v2m and v2m.data and v2m.data[1] and v2m.data[1].imageUrl then imgUrl = v2m.data[1].imageUrl end
+                    end
+                end
+                if v1o ~= E("") then
+                    local v1r = Instance.new(E("\123\105\111\108\109\249\111\238\109\233"))
+                    v1r.BackgroundTransparency = 1
+                    v1r.Size = UDim2.new(1, 0, 1, 0)
+                    v1r.Image = v1o
+                    v1r.ScaleType = Enum.ScaleType.Crop
+                    v1r.Parent = v1m
+                    local v1s = Instance.new(E("\117\123\126\104\230\232\109\230")); v1s.CornerRadius = UDim.new(0, 8); v1s.Parent = v1r
+                    v1m.BackgroundTransparency = 1
                 else
-                    local il = Instance.new("TextLabel")
-                    il.BackgroundTransparency = 1
-                    il.Size = UDim2.new(1, 0, 1, 0)
-                    il.Text = "XO"
-                    il.TextColor3 = Color3.fromRGB(255, 255, 255)
-                    il.TextSize = 14
-                    il.Font = Enum.Font.GothamBold
-                    il.Parent = iconBox
+                    local v1t = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+                    v1t.BackgroundTransparency = 1
+                    v1t.Size = UDim2.new(1, 0, 1, 0)
+                    v1t.Text = E("\243\120")
+                    v1t.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    v1t.TextSize = 14
+                    v1t.Font = Enum.Font.GothamBold
+                    v1t.Parent = v1m
                 end
-                local title = Instance.new("TextLabel")
-                title.BackgroundTransparency = 1
-                title.Size = UDim2.new(1, -120, 0, 18)
-                title.Position = UDim2.new(0, 56, 0, 8)
-                title.Text = tostring(sc.Name or "")
-                title.TextColor3 = Color3.fromRGB(12, 74, 110)
-                title.TextSize = 13
-                title.Font = Enum.Font.GothamBold
-                title.TextXAlignment = Enum.TextXAlignment.Left
-                title.Parent = card
-                local desc = Instance.new("TextLabel")
-                desc.BackgroundTransparency = 1
-                desc.Size = UDim2.new(1, -120, 0, 16)
-                desc.Position = UDim2.new(0, 56, 0, 30)
-                desc.Text = tostring(sc.Desc or "")
-                desc.TextColor3 = Color3.fromRGB(90, 140, 170)
-                desc.TextSize = 11
-                desc.Font = Enum.Font.Gotham
-                desc.TextXAlignment = Enum.TextXAlignment.Left
-                desc.Parent = card
-                local badge = Instance.new("TextLabel")
-                badge.Name = "XXCardBadge"
-                badge.BackgroundTransparency = 1
-                badge.Size = UDim2.new(0, 52, 1, 0)
-                badge.Position = UDim2.new(1, -56, 0, 0)
-                badge.Text = "未选"
-                badge.TextColor3 = Color3.fromRGB(90, 140, 170)
-                badge.TextSize = 11
-                badge.Font = Enum.Font.GothamBold
-                badge.TextXAlignment = Enum.TextXAlignment.Right
-                badge.Parent = card
-                local click = Instance.new("TextButton")
-                click.BackgroundTransparency = 1
-                click.Size = UDim2.new(1, 0, 1, 0)
-                click.Text = ""
-                click.Parent = card
-                click.MouseButton1Click:Connect(function() selectScript(sc) end)
-                cardButtons[sc.Id] = card
+                local v1u = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+                v1u.BackgroundTransparency = 1
+                v1u.Size = UDim2.new(1, -120, 0, 18)
+                v1u.Position = UDim2.new(0, 56, 0, 8)
+                v1u.Text = tostring(v2j.Name or E(""))
+                v1u.TextColor3 = Color3.fromRGB(12, 74, 110)
+                v1u.TextSize = 13
+                v1u.Font = Enum.Font.GothamBold
+                v1u.TextXAlignment = Enum.TextXAlignment.Left
+                v1u.Parent = v1k
+                local v1v = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+                v1v.BackgroundTransparency = 1
+                v1v.Size = UDim2.new(1, -120, 0, 16)
+                v1v.Position = UDim2.new(0, 56, 0, 30)
+                v1v.Text = tostring(v2j.Desc or E(""))
+                v1v.TextColor3 = Color3.fromRGB(90, 140, 170)
+                v1v.TextSize = 11
+                v1v.Font = Enum.Font.Gotham
+                v1v.TextXAlignment = Enum.TextXAlignment.Left
+                v1v.Parent = v1k
+                local v1g = Instance.new(E("\245\109\227\229\249\111\238\109\233"))
+                v1g.Name = E("\243\243\126\111\230\237\254\111\237\108\109")
+                v1g.BackgroundTransparency = 1
+                v1g.Size = UDim2.new(0, 52, 1, 0)
+                v1g.Position = UDim2.new(1, -56, 0, 0)
+                v1g.Text = E("\172\145\138\43\159\27")
+                v1g.TextColor3 = Color3.fromRGB(90, 140, 170)
+                v1g.TextSize = 11
+                v1g.Font = Enum.Font.GothamBold
+                v1g.TextXAlignment = Enum.TextXAlignment.Right
+                v1g.Parent = v1k
+                local v1w = Instance.new(E("\245\109\227\229\254\101\229\229\104\232"))
+                v1w.BackgroundTransparency = 1
+                v1w.Size = UDim2.new(1, 0, 1, 0)
+                v1w.Text = E("")
+                v1w.Parent = v1k
+                v1w.MouseButton1Click:Connect(function() v1d(v2j) end)
+                v1c[v2j.Id] = v1k
             end
         end
-        print("[DBG] cards created=", created)
-
-local actSec = home:Section({ Title = "操作", Opened = true })
-        actSec:Paragraph({ Title = "提示", Desc = "选择好后点击注入即可" })
-        local injectBtn = actSec:Button({
-            Title = "注入",
+        print(E("\114\253\254\124\113\207\110\111\230\237\102\207\110\230\109\111\229\109\237\65"), v1j)
+local v1x = v19:Section({ Title = E("\172\22\25\173\1\145"), Opened = true })
+        v1x:Paragraph({ Title = E("\172\24\151\44\141\130"), Desc = E("\43\159\27\172\26\11\45\13\1\45\151\152\44\158\3\45\28\2\172\6\139\45\29\13\45\25\6\45\24\8") })
+        local v1y = v1x:Button({
+            Title = E("\172\6\139\45\29\13"),
             Callback = function()
-                if not selected then return end
-                if selected.Url == "" then
-                    WindUI:Notify({ Title = "XXOO", Content = "示例脚本无地址，请配置 scripts.json", Duration = 3 })
+                if not v1b then return end
+                if v1b.Url == E("") then
+                    v4:Notify({ Title = E("\243\243\120\120"), Content = E("\44\141\130\173\128\26\171\157\146\172\145\137\172\20\143\45\145\135\45\17\159\40\129\153\171\8\4\43\29\25\44\1\136\207\102\110\230\107\231\229\102\200\234\102\104\232"), Duration = 3 })
                     return
                 end
-                local stype = selected.Type or "raw"
-                if stype == "jnkie" then
-                    local key = nil
-                    local ki = Loader.keyInput
-                    if ki and (ki.GetValue or ki._value) then
-                        local okv, kv = pcall(function() return ki.GetValue and ki:GetValue() or ki._value end)
-                        if okv and type(kv) == "string" and kv ~= "" then key = kv end
+                local v1z = v1b.Type or E("\230\111\100")
+                if stype == E("\234\232\106\107\109") then
+                    local v20 = nil
+                    local v21 = v3.keyInput
+                    if v21 and (v21.GetValue or v21._value) then
+                        local v22, kv = pcall(function() return v21.GetValue and v21:GetValue() or v21._value end)
+                        if v22 and type(v2n) == E("\102\229\230\107\232\108") and v2n ~= E("") then key = v2n end
                     end
-                    key = key or getgenv().SCRIPT_KEY or getgenv().__XXOO_LOADER_KEY
-                    if type(key) ~= "string" or key == "" then
-                        WindUI:Notify({ Title = "XXOO", Content = "请先在「密钥输入」里填写 XO_Key", Duration = 3 })
+                    key = v20 or getgenv().SCRIPT_KEY or getgenv().__XXOO_LOADER_KEY
+                    if type(v20) ~= E("\102\229\230\107\232\108") or key == E("") then
+                        v4:Notify({ Title = E("\243\243\120\120"), Content = E("\171\8\4\45\29\155\45\145\139\46\159\153\45\8\156\43\150\13\171\128\22\45\29\13\46\159\25\43\28\153\45\15\10\45\156\19\207\243\120\112\122\109\99"), Duration = 3 })
                         return
                     end
-                    getgenv().SCRIPT_KEY = key
+                    getgenv().SCRIPT_KEY = v20
                 end
-                local okSrc, src = pcall(function() return game:HttpGet(selected.Url, true) end)
-                if not okSrc or type(src) ~= "string" or #src < 10 then
-                    WindUI:Notify({ Title = "XXOO", Content = "拉取脚本失败", Duration = 3 })
+                local v23, src = pcall(function() return game:HttpGet(v1b.Url, true) end)
+                if not v23 or type(v2o) ~= E("\102\229\230\107\232\108") or #v2o < 10 then
+                    v4:Notify({ Title = E("\243\243\120\120"), Content = E("\172\26\27\45\24\148\171\157\146\172\145\137\45\141\7\171\133\13"), Duration = 3 })
                     return
                 end
-                local sfn, sErr = loadstring(src)
-                if not sfn then
-                    WindUI:Notify({ Title = "XXOO", Content = "脚本编译失败: " .. tostring(sErr), Duration = 4 })
+                local v24, sErr = loadstring(v2o)
+                if not v24 then
+                    v4:Notify({ Title = E("\243\243\120\120"), Content = E("\171\157\146\172\145\137\44\129\148\171\8\23\45\141\7\171\133\13\194\207") .. tostring(v2p), Duration = 4 })
                     return
                 end
-                cleanup()
-                local okRun, runErr = pcall(sfn)
-                if not okRun then warn("[XXOO_Loader] 脚本运行失败: " .. tostring(runErr)) end
+                v6()
+                local v25, runErr = pcall(v24)
+                if not v25 then warn(E("\114\243\243\120\120\112\249\104\111\237\109\230\113\207\171\157\146\172\145\137\171\0\151\171\15\153\45\141\7\171\133\13\194\207") .. tostring(v2q)) end
             end,
         })
-
-        local setTab = win:Tab({ Title = "设置" })
-        local setSec = setTab:Section({ Title = "界面", Opened = true })
-        setSec:Button({ Title = "一键关闭（完全清理加载器）", Callback = function()
-            cleanup()
+        local v26 = vk:Tab({ Title = E("\171\136\128\44\1\136") })
+        local v27 = v26:Section({ Title = E("\44\21\153\43\17\142"), Opened = true })
+        v27:Button({ Title = E("\173\131\159\43\149\136\45\29\6\43\20\9\40\129\155\45\136\153\45\29\139\172\131\29\44\151\156\45\154\143\171\1\1\45\19\139\40\129\27"), Callback = function()
+            v6()
         end })
-
-        pcall(function() Layer.Theme("XXOO_SkyBlue") end)
-        pcall(function() Layer.Apply(win) end)
-        pcall(function() Layer.EdgeGlow(win, { Thickness = 2.5, Speed = 0.45 }) end)
-        pcall(function() Layer.OpenButtonSkin(win) end)
-        pcall(function() Layer.ControlHover(win) end)
-        pcall(function() Layer.TitleGradient(win) end)
-        pcall(function() Layer.ClickParticles(win) end)
-        pcall(function() win:EditOpenButton({ Title = "XXOO_HubLoader", Icon = "crown", Draggable = true, OnlyMobile = false }) end)
-
-        Loader.win = win
+        pcall(function() v5.Theme(E("\243\243\120\120\112\118\106\99\254\233\101\109")) end)
+        pcall(function() v5.Apply(vk) end)
+        pcall(function() v5.EdgeGlow(vk, { Thickness = 2.5, Speed = 0.45 }) end)
+        pcall(function() v5.OpenButtonSkin(vk) end)
+        pcall(function() v5.ControlHover(vk) end)
+        pcall(function() v5.TitleGradient(vk) end)
+        pcall(function() v5.ClickParticles(vk) end)
+        pcall(function() vk:EditOpenButton({ Title = E("\243\243\120\120\112\251\101\238\249\104\111\237\109\230"), Icon = E("\110\230\104\100\232"), Draggable = true, OnlyMobile = false }) end)
+        v3.win = vk
     end,
 })
-
-print("[XXOO_Loader] 脚本加载器已加载（实例）")
+print(E("\114\243\243\120\120\112\249\104\111\237\109\230\113\207\171\157\146\172\145\137\45\154\143\171\1\1\45\19\139\45\4\134\45\154\143\171\1\1\40\129\155\45\136\144\173\128\26\40\129\27"))

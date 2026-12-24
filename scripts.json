@@ -1,9 +1,12 @@
 [
   {
-    "Id": "main",
-    "Name": "XXOO 主脚本",
-    "Desc": "UI 示例",
-    "Url": "https://api.jnkie.com/api/v1/luascripts/public/a1e27bf590451002ab741a81b06f35798e7d3731b9339d1ce45dceecb680e1d9/download",
-    "Type": "jnkie"
+    "Id": "criminality",
+    "Name": "犯罪都市（Criminality）",
+    "Desc": "ESP + 自瞄（jnkie）",
+    "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy8yMGYyZWNmZjYyMWFiNTRmYWRlOTRjYzU1ZGVjY2ViY2YyNmM3NDRjNGRhYWE1ZWQyZTM1ZWNlMDg1NTg2ZDE0L2Rvd25sb2Fk",
+    "Type": "jnkie",
+    "Icon": "",
+    "PlaceId": 0,
+    "UniverseId": 1494262959
   }
 ]
