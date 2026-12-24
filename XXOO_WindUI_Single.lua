@@ -40287,7 +40287,7 @@ local __XXOO_Layer = (function(WindUI)
             if not btn:IsA("GuiButton") then return end
             if btn:GetAttribute("XXParticlesBound") then return end
             btn:SetAttribute("XXParticlesBound", true)
-            btn.MouseButton1Down:Connect(function() if btn.Enabled then burst(btn) end end)
+            btn.MouseButton1Down:Connect(function() burst(btn) end)
             btn.Activated:Connect(function() burst(btn) end)
         end
         for _, d in ipairs(root:GetDescendants()) do if d:IsA("GuiButton") then bind(d) end end
