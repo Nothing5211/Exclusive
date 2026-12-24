@@ -1,6 +1,3 @@
--- XXOO_Loader 脚本加载器（实例）
--- 用途：列出 GitHub scripts.json 里的脚本，选中后清理自身 → 注入所选脚本
--- UI 库：GitHub 上的 XXOO_WindUI_Single.lua
 local LIB_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/refs/heads/main/XXOO_WindUI_Single.lua"
 local INDEX_URL = "https://raw.githubusercontent.com/Nothing5211/Exclusive/refs/heads/main/scripts.json"
 
@@ -16,19 +13,18 @@ local function cleanup()
     Loader.drawings = {}
     for _, s in ipairs(Loader.screens) do pcall(function() s:Destroy() end) end
     Loader.screens = {}
-    -- 清 WindUI 的 ScreenGuis（主窗口 / 通知 / 下拉 / Tooltip）
+
     if WindUI then
         for _, gui in ipairs({ WindUI.ScreenGui, WindUI.NotificationGui, WindUI.DropdownGui, WindUI.TooltipGui }) do
             pcall(function() if gui then gui:Destroy() end end)
         end
         if WindUI.Window and WindUI.Window.Destroy then pcall(function() WindUI.Window:Destroy() end) end
     end
-    -- 清 Layer 创建的流光连接（Heartbeat 连接挂在 XXGlowFrame 的 attribute？实际在 main 的 XXRainbowStroke 上）
+
     for k in pairs(Loader.globals) do _G[k] = nil end
     Loader.globals = {}
 end
 
--- ===== 1. 拉 UI 库 =====
 local ok, source = pcall(function() return game:HttpGet(LIB_URL, true) end)
 if not ok or type(source) ~= "string" or #source < 1000 then
     warn("[XXOO_Loader] 拉取 UI 库失败: " .. tostring(source))
@@ -41,7 +37,6 @@ ok2, WindUI = pcall(fn)
 if not ok2 or not WindUI then warn("[XXOO_Loader] UI 库运行失败: " .. tostring(WindUI)); return end
 Layer = WindUI.Layer
 
--- ===== 2. 拉脚本索引 =====
 local scripts = {}
 local okIdx, rawIdx = pcall(function() return game:HttpGet(INDEX_URL, true) end)
 if okIdx and type(rawIdx) == "string" and #rawIdx > 10 then
@@ -67,7 +62,6 @@ if #scripts == 0 then
     }
 end
 
--- ===== 3. 开屏 + UI =====
 Layer.Splash(nil, {
     Title = "XXOO",
     Monogram = "XO",
@@ -85,7 +79,6 @@ Layer.Splash(nil, {
         Loader.screens[#Loader.screens + 1] = win._screen
         Loader.globals["XXOO_LOADER"] = true
 
-        -- 主页 Tab
         local mainTab = win:Tab({ Title = "主页" })
         local aboutSec = mainTab:Section({ Title = "关于", Opened = true })
         aboutSec:Paragraph({ Title = "作者", Desc = "Nothing" })
@@ -94,7 +87,6 @@ Layer.Splash(nil, {
         aboutSec:Divider()
         aboutSec:Paragraph({ Title = "QQ群", Desc = "待定" })
 
-        -- 公告 Tab
         local noticeTab = win:Tab({ Title = "公告" })
         local noticeSec = noticeTab:Section({ Title = "更新公告", Opened = true })
         noticeSec:Paragraph({ Title = "更新记录", Desc = "（待补充：更新了哪个服务器脚本、功能说明）" })
@@ -136,7 +128,7 @@ Layer.Splash(nil, {
                         return
                     end
                 end
-                -- 先拉脚本源码（加载器清理前拿到）
+
                 local okSrc, src = pcall(function() return game:HttpGet(selected.Url, true) end)
                 if not okSrc or type(src) ~= "string" or #src < 10 then
                     WindUI:Notify({ Title = "XXOO", Content = "拉取脚本失败", Duration = 3 })
@@ -147,9 +139,9 @@ Layer.Splash(nil, {
                     WindUI:Notify({ Title = "XXOO", Content = "脚本编译失败: " .. tostring(sErr), Duration = 4 })
                     return
                 end
-                -- 清理加载器
+
                 cleanup()
-                -- 执行所选脚本
+
                 local okRun, runErr = pcall(sfn)
                 if not okRun then warn("[XXOO_Loader] 脚本运行失败: " .. tostring(runErr)) end
             end,

@@ -1,19 +1,3 @@
---[[
-     _      ___         ____  ______
-    | | /| / (_)__  ___/ / / / /  _/
-    | |/ |/ / / _ \/ _  / /_/ // /  
-    |__/|__/_/_//_/\_,_/\____/___/
-    
-    v1.6.66  |  2026-10-07  |  Roblox UI Library for scripts
-    
-    To view the source code, see the `src/` folder on the official GitHub repository.
-    
-    Author: Footagesus (Footages, .ftgs, oftgs)
-    Github: https://github.com/Footagesus/WindUI
-    Discord: https://discord.gg/ftgs-development-hub-1300692552005189632
-    License: MIT
-]]
-
 type ConfigType__DARKLUA_TYPE_a={
 Object:Instance,
 Camera:Instance?,
@@ -48,8 +32,6 @@ Image="rbxassetid://95600044758841",
 Rect=Rect.new(512,512,512,512),
 Radius=512,
 },
-
-
 
 SquircleH={
 Image="rbxassetid://125083578015333",
@@ -248,8 +230,6 @@ return r,m
 end
 
 return d end function a.b()
-
-
 
 return{
 ["a-arrow-down"]="rbxassetid://92867583610071",
@@ -1968,9 +1948,6 @@ return{
 ["zodiac-taurus"]="rbxassetid://123053219704400",
 ["zodiac-virgo"]="rbxassetid://99462994613661",
 }end function a.c()
-
-
-
 
 return{
 ["4-k-bold"]="rbxassetid://101120062438598",
@@ -9305,9 +9282,6 @@ return{
 ["zip-file-outline"]="rbxassetid://134842241804608",
 }end function a.d()
 
-
-
-
 return{Spritesheets={
 ["1"]="rbxassetid://70631241282259",
 ["2"]="rbxassetid://90196769916139",
@@ -14313,8 +14287,6 @@ Image=10,
 }
 }end function a.e()
 
-
-
 return{
 Spritesheets={
 ["1"]="rbxassetid://133454478968909",
@@ -16681,9 +16653,6 @@ ImageRectSize=Vector2.new(128,128),
 },
 }
 }end function a.f()
-
-
-
 
 return{
 ["00Circle"]="rbxassetid://86916810578159",
@@ -23672,8 +23641,6 @@ return{
 "rbxassetid://80729085783608",
 }end function a.g()
 
-
-
 return{
 ["abbr-api"]="rbxassetid://135442589868056",
 ["abbr-ml"]="rbxassetid://137903102602332",
@@ -24458,8 +24425,6 @@ return{
 ["xmark-shape-fill"]="rbxassetid://102835594333260",
 }end function a.h()
 
-
-
 local b=(cloneref or clonereference or function(b)
 return b
 end)
@@ -24726,7 +24691,6 @@ return f end function a.i()
 return function(b)
 return{
 
-
 Primary="Icon",
 
 White=Color3.new(1,1,1),
@@ -24745,12 +24709,10 @@ WindowBackground="Background",
 
 WindowShadow="Black",
 
-
 WindowTopbarTitle="Text",
 WindowTopbarAuthor="Text",
 WindowTopbarIcon="Icon",
 WindowTopbarButtonIcon="Icon",
-
 
 WindowSearchBarBackground="Dialog",
 
@@ -24868,8 +24830,6 @@ local i=a.load'a'local j=
 
 d.Heartbeat
 
-
-
 local l=a.load'h'
 
 l.SetIconsType"lucide"
@@ -24958,26 +24918,6 @@ White="#ffffff",
 Grey="#484848",
 },
 ThemeFallbacks=nil,
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ThemeChangeCallbacks={},
 }
@@ -25401,77 +25341,6 @@ function p.Tween(r,u,v,...)
 return f:Create(r,TweenInfo.new(u,...),v)
 end
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 function p.NewRoundFrame(r,u,v,x,z,A)
 return i:New(r,u,v,x,z,nil)
 end
@@ -25657,7 +25526,6 @@ if not d:IsStudio()and writefile then
 writefile(J,L)
 end
 
-
 local M,N=pcall(getcustomasset,J)
 if M then
 H.ImageLabel.Image=N
@@ -25804,13 +25672,7 @@ if type(z)~="number"or z~=math.floor(z)then
 return nil,1
 end
 
-
-
-
-
-
 local B=#x
-
 
 if B==0 or z<1 or z>B then
 return nil,2
@@ -25870,12 +25732,6 @@ return p end function a.k()
 
 local b={}
 
-
-
-
-
-
-
 function b.New(d,e,f)
 local g={
 Enabled=e.Enabled or false,
@@ -25888,8 +25744,6 @@ f.Localization=g
 
 return g
 end
-
-
 
 return b end function a.l()
 local b=a.load'j'
@@ -25924,9 +25778,6 @@ Size=f.Size,
 Parent=g,
 BackgroundTransparency=1,
 
-
-
-
 },{
 d("UIListLayout",{
 HorizontalAlignment="Center",
@@ -25956,42 +25807,12 @@ UIElements={},
 Closed=false,
 }
 
-
-
 f.NotificationIndex=f.NotificationIndex+1
 f.Notifications[f.NotificationIndex]=h
-
-
-
-
-
-
-
-
 
 local i
 
 if h.Icon then
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 i=b.Image(
 h.Icon,
@@ -26118,11 +25939,6 @@ BackgroundTransparency=1,
 Name="DurationFrame",
 },{
 
-
-
-
-
-
 d("Frame",{
 Size=UDim2.new(1,0,1,0),
 BackgroundTransparency=1,
@@ -26130,9 +25946,6 @@ ClipsDescendants=true,
 },{
 m,
 }),
-
-
-
 
 }),
 d("ImageLabel",{
@@ -26208,34 +26021,17 @@ h:Close()
 end)
 end
 
-
 return h
 end
 
 return f end function a.m()
 
-
-
-
-
-
-
-
-
-
-
-
 local b=4294967296;local d=b-1;local function c(e,f)local g,h=0,1;while e~=0 or f~=0 do local i,l=e%2,f%2;local m=(i+l)%2;g=g+m*h;e=math.floor(e/2)f=math.floor(f/2)h=h*2 end;return g%b end;local function k(e,f,g,...)local h;if f then e=e%b;f=f%b;h=c(e,f)if g then h=k(h,g,...)end;return h elseif e then return e%b else return 0 end end;local function n(e,f,g,...)local h;if f then e=e%b;f=f%b;h=(e+f-c(e,f))/2;if g then h=n(h,g,...)end;return h elseif e then return e%b else return d end end;local function o(e)return d-e end;local function q(e,f)if f<0 then return lshift(e,-f)end;return math.floor(e%4294967296/2^f)end;local function s(e,f)if f>31 or f<-31 then return 0 end;return q(e%b,f)end;local function lshift(e,f)if f<0 then return s(e,-f)end;return e*2^f%4294967296 end;local function t(e,f)e=e%b;f=f%32;local g=n(e,2^f-1)return s(e,f)+lshift(g,32-f)end;local e={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}local function w(f)return string.gsub(f,".",function(g)return string.format("%02x",string.byte(g))end)end;local function y(f,g)local h=""for i=1,g do local l=f%256;h=string.char(l)..h;f=(f-l)/256 end;return h end;local function D(f,g)local h=0;for i=g,g+3 do h=h*256+string.byte(f,i)end;return h end;local function E(f,g)local h=64-(g+9)%64;g=y(8*g,8)f=f.."\128"..string.rep("\0",h)..g;assert(#f%64==0)return f end;local function I(f)f[1]=0x6a09e667;f[2]=0xbb67ae85;f[3]=0x3c6ef372;f[4]=0xa54ff53a;f[5]=0x510e527f;f[6]=0x9b05688c;f[7]=0x1f83d9ab;f[8]=0x5be0cd19;return f end;local function K(f,g,h)local i={}for l=1,16 do i[l]=D(f,g+(l-1)*4)end;for l=17,64 do local m=i[l-15]local p=k(t(m,7),t(m,18),s(m,3))m=i[l-2]i[l]=(i[l-16]+p+i[l-7]+k(t(m,17),t(m,19),s(m,10)))%b end;local l,m,p,r,u,v,x,z=h[1],h[2],h[3],h[4],h[5],h[6],h[7],h[8]for A=1,64 do local B=k(t(l,2),t(l,13),t(l,22))local C=k(n(l,m),n(l,p),n(m,p))local F=(B+C)%b;local G=k(t(u,6),t(u,11),t(u,25))local H=k(n(u,v),n(o(u),x))local J=(z+G+H+e[A]+i[A])%b;z=x;x=v;v=u;u=(r+J)%b;r=p;p=m;m=l;l=(J+F)%b end;h[1]=(h[1]+l)%b;h[2]=(h[2]+m)%b;h[3]=(h[3]+p)%b;h[4]=(h[4]+r)%b;h[5]=(h[5]+u)%b;h[6]=(h[6]+v)%b;h[7]=(h[7]+x)%b;h[8]=(h[8]+z)%b end;local function Z(f)f=E(f,#f)local g=I{}for h=1,#f,64 do K(f,h,g)end;return w(y(g[1],4)..y(g[2],4)..y(g[3],4)..y(g[4],4)..y(g[5],4)..y(g[6],4)..y(g[7],4)..y(g[8],4))end;local f;local g={["\\"]="\\",["\""]="\"",["\b"]="b",["\f"]="f",["\n"]="n",["\r"]="r",["\t"]="t"}local h={["/"]="/"}for i,l in pairs(g)do h[l]=i end;local i=function(i)return"\\"..(g[i]or string.format("u%04x",i:byte()))end;local l=function(l)return"null"end;local m=function(m,p)local r={}p=p or{}if p[m]then error"circular reference"end;p[m]=true;if rawget(m,1)~=nil or next(m)==nil then local u=0;for v in pairs(m)do if type(v)~="number"then error"invalid table: mixed or invalid key types"end;u=u+1 end;if u~=#m then error"invalid table: sparse array"end;for v,x in ipairs(m)do table.insert(r,f(x,p))end;p[m]=nil;return"["..table.concat(r,",").."]"else for u,v in pairs(m)do if type(u)~="string"then error"invalid table: mixed or invalid key types"end;table.insert(r,f(u,p)..":"..f(v,p))end;p[m]=nil;return"{"..table.concat(r,",").."}"end end;local p=function(p)return'"'..p:gsub('[%z\1-\31\\"]',i)..'"'end;local r=function(r)if r~=r or r<=-math.huge or r>=math.huge then error("unexpected number value '"..tostring(r).."'")end;return string.format("%.14g",r)end;local u={["nil"]=l,table=m,string=p,number=r,boolean=tostring}f=function(v,x)local z=type(v)local A=u[z]if A then return A(v,x)end;error("unexpected type '"..z.."'")end;local v=function(v)return f(v)end;local x;local z=function(...)local z={}for A=1,select("#",...)do z[select(A,...)]=true end;return z end;local A=z(" ","\t","\r","\n")local B=z(" ","\t","\r","\n","]","}",",")local C=z("\\","/",'"',"b","f","n","r","t","u")local F=z("true","false","null")local G={["true"]=true,["false"]=false,null=nil}local H=function(H,J,L,M)for N=J,#H do if L[H:sub(N,N)]~=M then return N end end;return#H+1 end;local J=function(J,L,M)local N=1;local O=1;for P=1,L-1 do O=O+1;if J:sub(P,P)=="\n"then N=N+1;O=1 end end;error(string.format("%s at line %d col %d",M,N,O))end;local L=function(L)local M=math.floor;if L<=0x7f then return string.char(L)elseif L<=0x7ff then return string.char(M(L/64)+192,L%64+128)elseif L<=0xffff then return string.char(M(L/4096)+224,M(L%4096/64)+128,L%64+128)elseif L<=0x10ffff then return string.char(M(L/262144)+240,M(L%262144/4096)+128,M(L%4096/64)+128,L%64+128)end;error(string.format("invalid unicode codepoint '%x'",L))end;local M=function(M)local N=tonumber(M:sub(1,4),16)local O=tonumber(M:sub(7,10),16)if O then return L((N-0xd800)*0x400+O-0xdc00+0x10000)else return L(N)end end;local N=function(N,O)local P=""local Q=O+1;local R=Q;while Q<=#N do local S=N:byte(Q)if S<32 then J(N,Q,"control character in string")elseif S==92 then P=P..N:sub(R,Q-1)Q=Q+1;local T=N:sub(Q,Q)if T=="u"then local U=N:match("^[dD][89aAbB]%x%x\\u%x%x%x%x",Q+1)or N:match("^%x%x%x%x",Q+1)or J(N,Q-1,"invalid unicode escape in string")P=P..M(U)Q=Q+#U else if not C[T]then J(N,Q-1,"invalid escape char '"..T.."' in string")end;P=P..h[T]end;R=Q+1 elseif S==34 then P=P..N:sub(R,Q-1)return P,Q+1 end;Q=Q+1 end;J(N,O,"expected closing quote for string")end;local O=function(O,P)local Q=H(O,P,B)local R=O:sub(P,Q-1)local S=tonumber(R)if not S then J(O,P,"invalid number '"..R.."'")end;return S,Q end;local P=function(P,Q)local R=H(P,Q,B)local S=P:sub(Q,R-1)if not F[S]then J(P,Q,"invalid literal '"..S.."'")end;return G[S],R end;local Q=function(Q,R)local S={}local T=1;R=R+1;while 1 do local U;R=H(Q,R,A,true)if Q:sub(R,R)=="]"then R=R+1;break end;U,R=x(Q,R)S[T]=U;T=T+1;R=H(Q,R,A,true)local V=Q:sub(R,R)R=R+1;if V=="]"then break end;if V~=","then J(Q,R,"expected ']' or ','")end end;return S,R end;local R=function(R,S)local T={}S=S+1;while 1 do local U,V;S=H(R,S,A,true)if R:sub(S,S)=="}"then S=S+1;break end;if R:sub(S,S)~='"'then J(R,S,"expected string for key")end;U,S=x(R,S)S=H(R,S,A,true)if R:sub(S,S)~=":"then J(R,S,"expected ':' after key")end;S=H(R,S+1,A,true)V,S=x(R,S)T[U]=V;S=H(R,S,A,true)local W=R:sub(S,S)S=S+1;if W=="}"then break end;if W~=","then J(R,S,"expected '}' or ','")end end;return T,S end;local S={['"']=N,["0"]=O,["1"]=O,["2"]=O,["3"]=O,["4"]=O,["5"]=O,["6"]=O,["7"]=O,["8"]=O,["9"]=O,["-"]=O,t=P,f=P,n=P,["["]=Q,["{"]=R}x=function(T,U)local V=T:sub(U,U)local W=S[V]if W then return W(T,U)end;J(T,U,"unexpected character '"..V.."'")end;local T=function(T)if type(T)~="string"then error("expected argument of type string, got "..type(T))end;local U,V=x(T,H(T,1,A,true))V=H(T,V,A,true)if V<=#T then J(T,V,"trailing garbage")end;return U end;
 local U,V,W=v,T,Z;
-
-
-
-
 
 local X={}
 
 local Y=(cloneref or clonereference or function(Y)return Y end)
-
 
 function X.New(_,aa)
 
@@ -26243,17 +26039,13 @@ local ab=_;
 local ac=aa;
 local ad=true;
 
-
 local ae=function(ae)end;
 
-
 repeat task.wait(1)until game:IsLoaded();
-
 
 local af=false;
 local ag,ah,ai,aj,ak,al,am,an,ao=setclipboard or toclipboard,request or http_request or syn_request,string.char,tostring,string.sub,os.time,math.random,math.floor,gethwid or function()return Y(game:GetService"Players").LocalPlayer.UserId end
 local ap,aq="",0;
-
 
 local ar="https://api.platoboost.app";
 local as=ah{
@@ -26263,7 +26055,6 @@ Method="GET"
 if as.StatusCode~=200 and as.StatusCode~=429 then
 ar="https://api.platoboost.net";
 end
-
 
 function cacheLink()
 if aq+(600)<al()then
@@ -26307,7 +26098,6 @@ end
 
 cacheLink();
 
-
 local at=function()
 local at=""
 for au=1,16 do
@@ -26315,7 +26105,6 @@ at=at..ai(an(am()*(26))+97)
 end
 return at
 end
-
 
 for au=1,5 do
 local av=at();
@@ -26327,7 +26116,6 @@ error(aw);
 end
 end
 
-
 local au=function()
 local au,av=cacheLink();
 
@@ -26335,7 +26123,6 @@ if au then
 ag(av);
 end
 end
-
 
 local av=function(av)
 local aw=at();
@@ -26396,7 +26183,6 @@ return false
 end
 end
 
-
 local aw=function(aw)
 if af==true then
 return false,("A request is already being sent, please slow down.")
@@ -26449,7 +26235,6 @@ return false,("Server returned an invalid status code, please try again later.")
 end
 end
 
-
 local ax=function(ax)
 local ay=at();
 local az=ar.."/public/flag/"..aj(ab).."?name="..ax;
@@ -26486,7 +26271,6 @@ return nil
 end
 end
 
-
 return{
 Verify=aw,
 GetFlag=ax,
@@ -26494,13 +26278,7 @@ Copy=au,
 }
 end
 
-
 return X end function a.n()
-
-
-
-
-
 
 local aa=(cloneref or clonereference or function(aa)
 return aa
@@ -26583,12 +26361,6 @@ end
 
 return ac end function a.o()
 
-
-
-
-
-
-
 local aa={}
 
 function aa.New(ab,ac)
@@ -26601,7 +26373,6 @@ ae.script_id=ab
 
 function ValidateKey(ag)
 local ah=ae.check_key(ag)
-
 
 if ah.code=="KEY_VALID"then
 return true,"Whitelisted!"
@@ -26625,14 +26396,6 @@ Copy=CopyLink,
 end
 
 return aa end function a.p()
-
-
-
-
-
-
-
-
 
 local aa={}
 
@@ -26688,8 +26451,6 @@ end
 
 return aa end function a.q()
 
-
-
 return{
 platoboost={
 Name="Platoboost",
@@ -26720,10 +26481,7 @@ Args={"ServiceId","ApiKey","Provider"},
 New=a.load'p'.New
 },
 
-
 }end function a.r()
-
-
 
 return[[
 {
@@ -26802,8 +26560,6 @@ ImageTransparency=ah=="Primary"and 0 or ah=="White"and 0 or 0.9,
 
 ab.NewRoundFrame(am,"Squircle",{
 
-
-
 ImageColor3=Color3.new(1,1,1),
 Size=UDim2.new(1,0,1,0),
 Name="Special",
@@ -26811,8 +26567,6 @@ ImageTransparency=ah=="Secondary"and 0.95 or 1,
 }),
 
 ab.NewRoundFrame(am,"Shadow-sm",{
-
-
 
 ImageColor3=Color3.new(0,0,0),
 Size=UDim2.new(1,3,1,3),
@@ -26835,18 +26589,6 @@ AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
 Name="Outline",
 },{
-
-
-
-
-
-
-
-
-
-
-
-
 
 }),
 
@@ -26984,7 +26726,6 @@ ImageColor3="LabelBackground",
 ImageTransparency="LabelBackgroundTransparency",
 },
 
-
 },{
 ac("UIPadding",{
 PaddingTop=UDim.new(0,ah~="Textarea"and 0 or 12),
@@ -27003,15 +26744,6 @@ ar,
 }),
 }),
 })
-
-
-
-
-
-
-
-
-
 
 if aj then
 ab.AddSignal(ar:GetPropertyChangedSignal"Text",function()
@@ -27035,9 +26767,6 @@ return aa end function a.u()
 local aa=a.load'j'
 local ab=aa.New
 local ac=aa.Tween
-
-
-
 
 local ad={
 Holder=nil,
@@ -27131,31 +26860,7 @@ ImageTransparency=af.."BackgroundTransparency",
 ZIndex=9999,
 },{
 
-
-
-
-
-
 aj.UIElements.Main,
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 })
 
@@ -27172,7 +26877,6 @@ if not ae then
 ac(aj.UIElements.FullScreen,0.1,{BackgroundTransparency=0.65}):Play()
 end
 ac(aj.UIElements.MainContainer,0.1,{ImageTransparency=0}):Play()
-
 
 task.spawn(function()
 task.wait(0.05)
@@ -27193,8 +26897,6 @@ aj.UIElements.Main.Visible=false
 
 ac(aj.UIElements.MainContainer,0.1,{ImageTransparency=1}):Play()
 
-
-
 task.spawn(function()
 task.wait(0.1)
 if not ae then
@@ -27206,7 +26908,6 @@ end)
 
 return function()end
 end
-
 
 return aj
 end
@@ -27292,10 +26993,6 @@ AutomaticSize="Y",
 Size=UDim2.new(1,0,0,0),
 BackgroundTransparency=1,
 },{
-
-
-
-
 
 at,
 as,
@@ -27401,10 +27098,6 @@ PaddingBottom=UDim.new(0,16),
 }),
 })
 
-
-
-
-
 local az=ae("Exit","log-out",function()
 al:Close()()
 end,"Tertiary",ax.Frame)
@@ -27423,13 +27116,6 @@ end,"Secondary",ax.Frame)
 end
 
 if ag.KeySystem.API then
-
-
-
-
-
-
-
 
 local aA=240
 local aB=false
@@ -27707,25 +27393,12 @@ end,"Primary",ax)
 aA.AnchorPoint=Vector2.new(1,0.5)
 aA.Position=UDim2.new(1,0,0.5,0)
 
-
-
-
-
-
-
-
-
-
 al:Open()
 end
 
 return aa end function a.w()
 
-
-
-
 local aa=(cloneref or clonereference or function(aa)return aa end)
-
 
 local function map(ab,ac,ad,ae,af)
 return(ab-ac)*(af-ae)/(ad-ac)+ae
@@ -27743,18 +27416,13 @@ end
 
 return{viewportPointToWorld,getOffset}end function a.x()
 
-
-
 local aa=(cloneref or clonereference or function(aa)return aa end)
-
 
 local ab=a.load'j'
 local ac=ab.New
 
-
 local ad,ae=unpack(a.load'w')
 local af=Instance.new("Folder",aa(game:GetService"Workspace").CurrentCamera)
-
 
 local function createAcrylic()
 local ag=ac("Part",{
@@ -27776,7 +27444,6 @@ Offset=Vector3.new(0,0,-1E-6),
 
 return ag
 end
-
 
 local function createAcrylicBlur(ag)
 local ah={}
@@ -27890,7 +27557,6 @@ ah.Model=aj
 return ah
 end end function a.y()
 
-
 local aa=a.load'j'
 local ab=a.load'x'
 
@@ -27905,17 +27571,6 @@ BackgroundTransparency=1,
 BackgroundColor3=Color3.fromRGB(255,255,255),
 BorderSizePixel=0,
 },{
-
-
-
-
-
-
-
-
-
-
-
 
 ac("UICorner",{
 CornerRadius=UDim.new(0,8),
@@ -27939,15 +27594,6 @@ BackgroundColor3=Color3.fromRGB(255,255,255),
 BackgroundTransparency=1,
 Size=UDim2.fromScale(1,1),
 },{
-
-
-
-
-
-
-
-
-
 
 }),
 
@@ -27986,18 +27632,8 @@ Size=UDim2.fromScale(1,1),
 ZIndex=2,
 },{
 
-
-
-
-
-
-
-
-
-
 }),
 })
-
 
 local af
 
@@ -28014,10 +27650,7 @@ end
 return ae,af
 end end function a.z()
 
-
-
 local aa=(cloneref or clonereference or function(aa)return aa end)
-
 
 local ab={
 AcrylicBlur=a.load'x',
@@ -28077,7 +27710,6 @@ local ab=a.load'j'
 local ac=ab.New local ad=
 ab.Tween
 
-
 function aa.new(ae,af)
 local ag={
 Title=ae.Title or"Dialog",
@@ -28103,8 +27735,6 @@ end
 ai.UIElements.Main.AutomaticSize="Y"
 ai.UIElements.Main.Size=UDim2.new(0,ak,0,0)
 
-
-
 local al
 
 if ag.Icon then
@@ -28121,7 +27751,6 @@ ae.IconThemed,
 al.Size=UDim2.new(0,ag.IconSize,0,ag.IconSize)
 al.LayoutOrder=-1
 end
-
 
 local am=ac("TextLabel",{
 AutomaticSize="Y",
@@ -28154,10 +27783,6 @@ AutomaticSize="Y",
 Size=UDim2.new(1,0,0,0),
 BackgroundTransparency=1,
 },{
-
-
-
-
 
 an,
 })
@@ -28259,7 +27884,6 @@ end
 
 ai:Open()
 
-
 return ag
 end
 
@@ -28286,7 +27910,6 @@ PanelBackgroundTransparency=0.95,
 
 SliderIcon=Color3.fromHex"#908F95",
 Primary=Color3.fromHex"#0091FF",
-
 
 LabelBackground=Color3.fromHex"#000000",
 LabelBackgroundTransparency=0.83,
@@ -28444,11 +28067,6 @@ Dialog=aa:Gradient({
 ["0"]={Color=Color3.fromHex"#451a03",Transparency=0},
 ["100"]={Color=Color3.fromHex"#6b2e05",Transparency=0},
 },{Rotation=90}),
-
-
-
-
-
 
 Text=aa:Gradient({
 ["0"]={Color=Color3.fromHex"#fffbeb",Transparency=0},
@@ -28619,7 +28237,6 @@ Dialog=aa:Gradient({
 ["100"]={Color=Color3.fromHex"#ff8000",Transparency=0},
 },{Rotation=135}),
 
-
 Text=Color3.fromHex"#ffffff",
 Placeholder=Color3.fromHex"#00ff80",
 
@@ -28713,7 +28330,6 @@ ThemeTag={
 ImageColor3="LabelBackground",
 ImageTransparency="LabelBackgroundTransparency",
 },
-
 
 },{
 ac("UIPadding",{
@@ -29057,7 +28673,6 @@ return aa end function a.F()
 
 local aa=(cloneref or clonereference or function(aa)return aa end)
 
-
 local ab=aa(game:GetService"RunService")
 local ac=aa(game:GetService"HttpService")
 
@@ -29338,7 +28953,6 @@ autoload=ai.AutoLoad
 }
 end
 
-
 if isfile(ai.Path)then
 local aj,ak=pcall(function()
 return ac:JSONDecode(readfile(ai.Path))
@@ -29360,7 +28974,6 @@ end
 end)
 end
 end
-
 
 ai:SetAsCurrent()
 ae.Configs[ag]=ai
@@ -29441,12 +29054,9 @@ local ab=a.load'j'
 local ac=ab.New
 local ad=ab.Tween
 
-
 local ae=(cloneref or clonereference or function(ae)return ae end)
 
-
 ae(game:GetService"UserInputService")
-
 
 function aa.New(af)
 local ag={
@@ -29454,18 +29064,6 @@ Button=nil
 }
 
 local ah
-
-
-
-
-
-
-
-
-
-
-
-
 
 local ai=ac("TextLabel",{
 Text=af.Title,
@@ -29512,7 +29110,6 @@ BackgroundTransparency=1,
 Active=true,
 Visible=false,
 })
-
 
 local an=ac("UIScale",{
 Scale=1,
@@ -29581,8 +29178,6 @@ PaddingRight=UDim.new(0,4),
 
 ag.Button=ao
 
-
-
 function ag.SetIcon(ap,aq)
 if ah then
 ah:Destroy()
@@ -29607,8 +29202,6 @@ if af.Icon then
 ag:SetIcon(af.Icon)
 end
 
-
-
 ab.AddSignal(ao:GetPropertyChangedSignal"AbsoluteSize",function()
 am.Size=UDim2.new(
 0,ao.AbsoluteSize.X,
@@ -29624,7 +29217,6 @@ ad(ao.TextButton,.1,{BackgroundTransparency=1}):Play()
 end)
 
 local ap=ab.Drag(am)
-
 
 function ag.Visible(aq,ar)
 am.Visible=ar
@@ -29650,8 +29242,6 @@ Color=ar.Color
 or ColorSequence.new(Color3.fromHex"40c9ff",Color3.fromHex"e81cff"),
 }
 
-
-
 if as.Enabled==false then
 af.IsOpenButtonEnabled=false
 end
@@ -29661,7 +29251,6 @@ as.OnlyMobile=true
 else
 af.IsPC=false
 end
-
 
 if as.Draggable==false and ak and al then
 ak.Visible=as.Draggable
@@ -29685,10 +29274,6 @@ ai.Visible=true
 ao.TextButton.UIPadding.PaddingLeft=UDim.new(0,11)
 ao.TextButton.UIPadding.PaddingRight=UDim.new(0,11)
 end
-
-
-
-
 
 if ai then
 if as.Title then
@@ -29718,15 +29303,12 @@ end
 return ag
 end
 
-
-
 return aa end function a.H()
 local aa={}
 
 local ab=a.load'j'
 local ac=ab.New
 local ad=ab.Tween
-
 
 function aa.New(ae,af,ag,ah,ai,aj)
 local ak={
@@ -29794,15 +29376,6 @@ ImageColor3="Tooltip"..ah,
 },
 },{
 
-
-
-
-
-
-
-
-
-
 }),
 }),
 ab.NewRoundFrame(ak.Radius,"Squircle",{
@@ -29814,11 +29387,7 @@ ImageTransparency=1,
 Name="Background",
 },{
 
-
-
 ac("Frame",{
-
-
 
 AutomaticSize="XY",
 BackgroundTransparency=1,
@@ -29854,7 +29423,6 @@ ak.Container=an
 function ak.Open(ao)
 an.Visible=true
 
-
 ad(an.Background,.2,{ImageTransparency=0},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 ad(an.Arrow.ImageLabel,.2,{ImageTransparency=0},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 ad(al,.2,{TextTransparency=0},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
@@ -29879,8 +29447,6 @@ end
 
 return ak
 end
-
-
 
 return aa end function a.I()
 game:GetService"ReplicatedStorage"
@@ -29973,7 +29539,6 @@ local aj=ah.Size=="Small"and-4 or ah.Size=="Large"and 4 or 0
 local ak=ah.ImageSize
 local al=ah.ThumbnailSize
 local am=true
-
 
 local an=0
 
@@ -30161,10 +29726,6 @@ ah.UIElements.Container.TitleFrame.TitleFrame.ScrollingFrame.UIListLayout.Absolu
 end
 )
 
-
-
-
-
 local as=aa.Image("lock","lock",0,ag.Window.Folder,"Lock",false)
 as.Size=UDim2.new(0,20,0,20)
 as.ImageLabel.ImageColor3=Color3.new(1,1,1)
@@ -30310,8 +29871,6 @@ Size=UDim2.new(1,0,0,0),
 AutomaticSize="Y",
 ImageTransparency=ah.Color and 0.05 or(not ag.Window.NewElements and 0.93 or nil),
 
-
-
 Parent=ag.Parent,
 ThemeTag={
 ImageColor3=not ah.Color and(ag.Window.NewElements and"ElementBackground"or"Text")or nil,
@@ -30397,10 +29956,6 @@ ag.ElementTable.Desc=ar.Text
 end
 end)
 end
-
-
-
-
 
 function ah.SetThumbnail(g,h,i)
 ah.Thumbnail=h
@@ -30594,10 +30149,6 @@ end
 end
 end
 
-
-
-
-
 return ah
 end end function a.J()
 
@@ -30687,9 +30238,6 @@ Title=af.Title,
 Desc=af.Desc,
 Parent=ae.Parent,
 
-
-
-
 Window=ae.Window,
 Color=af.Color,
 Justify=af.Justify,
@@ -30703,19 +30251,6 @@ ParentConfig=ae,
 Size=ae.Size,
 Tags=ae.Tags,
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 af.UIElements.ButtonIcon=aa.Image(
 af.Icon,
@@ -30867,7 +30402,6 @@ NumberSequenceKeypoint.new(1,1),
 }),
 }),
 
-
 ab.NewRoundFrame(an,"Squircle",{
 Size=UDim2.new(0,ak and 30 or 20,0,20),
 Position=UDim2.new(0,2,0.5,0),
@@ -30915,11 +30449,6 @@ ac("UICorner",{
 CornerRadius=UDim.new(1,0),
 }),
 }),
-
-
-
-
-
 
 ab.NewRoundFrame(an,"Squircle",{
 Size=UDim2.new(1,0,1,0),
@@ -31182,7 +30711,6 @@ local ab=a.load'j'local ac=
 ab.New
 local ad=ab.Tween
 
-
 function aa.New(ae,af,ag,ah,ai,aj)
 local ak={}
 
@@ -31203,7 +30731,6 @@ false,
 am.Size=UDim2.new(1,-26+ag,1,-26+ag)
 am.AnchorPoint=Vector2.new(0.5,0.5)
 am.Position=UDim2.new(0.5,0,0.5,0)
-
 
 local an=ab.NewRoundFrame(al,"Squircle",{
 ImageTransparency=.85,
@@ -31230,12 +30757,6 @@ ImageTransparency="CheckboxBorderTransparency",
 },
 },{
 
-
-
-
-
-
-
 }),
 
 am,
@@ -31247,8 +30768,6 @@ ad(an.Layer,0.06,{
 ImageTransparency=0,
 }):Play()
 
-
-
 ad(am.ImageLabel,0.06,{
 ImageTransparency=0,
 }):Play()
@@ -31256,8 +30775,6 @@ else
 ad(an.Layer,0.05,{
 ImageTransparency=1,
 }):Play()
-
-
 
 ad(am.ImageLabel,0.06,{
 ImageTransparency=1,
@@ -31273,7 +30790,6 @@ end
 
 return an,ak
 end
-
 
 return aa end function a.N()
 local aa=a.load'j'local ab=
@@ -31302,9 +30818,6 @@ UIElements={},
 ai.ToggleFrame=a.load'I'{
 Title=ai.Title,
 Desc=ai.Desc,
-
-
-
 
 Window=ah.Window,
 Parent=ah.Parent,
@@ -31398,10 +30911,6 @@ am:Animate(ao,ai)
 end
 end)
 end
-
-
-
-
 
 else
 if ai.Type=="Toggle"then
@@ -31647,7 +31156,6 @@ if al.Locked then
 al:Lock()
 end
 
-
 local ay=ak.Tab.UIElements.ContainerFrame
 
 function al.Set(az,aA,aB)
@@ -31710,7 +31218,6 @@ aq=aA
 ae.SafeCallback(al.Callback,FormatValue(aA))
 end
 end)
-
 
 ao=ac.InputEnded:Connect(function(f)
 if
@@ -31820,7 +31327,6 @@ end
 ak.WindUI.CurrentInput=az
 
 al:Set(ap,aA)
-
 
 if ak.Window.NewElements then
 ag(al.UIElements.SliderIcon.Frame.Thumb,0.24,{
@@ -32245,8 +31751,6 @@ if ak.CanChange then
 ak.Picking=true
 ak.UIElements.Keybind.Frame.Frame.TextLabel.Text="..."
 
-
-
 local ao
 ao=ac.InputBegan:Connect(function(ap)
 local aq
@@ -32390,11 +31894,6 @@ al.AnchorPoint=Vector2.new(1,ai.Window.NewElements and 0 or 0.5)
 else
 al.Size=UDim2.new(1,0,0,148)
 end
-
-
-
-
-
 
 function aj.Lock(am)
 aj.Locked=true
@@ -32794,18 +32293,6 @@ ImageTransparency=1,
 Name="Highlight",
 },{
 
-
-
-
-
-
-
-
-
-
-
-
-
 }),
 al("Frame",{
 Size=UDim2.new(1,0,1,0),
@@ -33014,15 +32501,6 @@ else a.load'S'
 end
 end
 
-
-
-
-
-
-
-
-
-
 ap.UIElements.MenuCanvas.Size=UDim2.new(
 0,
 ap.MenuWidth+6+6+5+5+18+6+6,
@@ -33228,10 +32706,6 @@ ap.UIElements.Dropdown.Size=UDim2.new(0,ap.Width,0,36)
 ap.UIElements.Dropdown.Position=UDim2.new(1,0,ao.Window.NewElements and 0 or 0.5,0)
 ap.UIElements.Dropdown.AnchorPoint=Vector2.new(1,ao.Window.NewElements and 0 or 0.5)
 
-
-
-
-
 end
 
 ap.DropdownMenu=ak(ao,ap,am,"Dropdown")
@@ -33277,9 +32751,6 @@ return ap.__type,ap
 end
 
 return am end function a.V()
-
-
-
 
 local aa={}
 local af={
@@ -33588,8 +33059,6 @@ Visible=ao and true or false,
 },{
 af.NewRoundFrame(aq.Radius-4,"Squircle",{
 
-
-
 ImageColor3=Color3.fromHex"#ffffff",
 ImageTransparency=1,
 Size=UDim2.new(1,0,1,0),
@@ -33609,8 +33078,6 @@ AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
 Size=UDim2.new(0,12,0,12),
 
-
-
 ImageColor3=Color3.fromHex"#ffffff",
 ImageTransparency=0.1,
 }),
@@ -33621,8 +33088,6 @@ or nil
 local av,aw=af.NewRoundFrame(aq.Radius,"SquircleOutline",{
 Size=UDim2.new(1,0,1,0),
 
-
-
 ImageColor3=Color3.fromHex"#ffffff",
 ImageTransparency=0.955,
 Visible=false,
@@ -33630,27 +33095,14 @@ Visible=false,
 
 local ax,ay=af.NewRoundFrame(aq.Radius,"Squircle-TL-TR",{
 
-
-
 ImageColor3=Color3.fromHex"#ffffff",
 ImageTransparency=0.96,
 Size=UDim2.new(1,0,0,20+(aq.Padding*2)),
 Visible=al.Title and true or false,
 },{
 
-
-
-
-
-
-
-
-
-
 ag("TextLabel",{
 Text=al.Title,
-
-
 
 TextColor3=Color3.fromHex"#ffffff",
 TextTransparency=0.2,
@@ -33676,8 +33128,6 @@ VerticalAlignment="Center",
 })
 
 local az,aA=af.NewRoundFrame(aq.Radius,"Squircle",{
-
-
 
 ImageColor3=Color3.fromHex"#212121",
 ImageTransparency=0.035,
@@ -33774,7 +33224,6 @@ return aa end function a.X()
 local aa=a.load'j'local af=
 aa.New
 
-
 local ag=a.load'W'
 
 local ai={}
@@ -33795,16 +33244,6 @@ Index=al.Index,
 }
 
 local an=not am.Locked
-
-
-
-
-
-
-
-
-
-
 
 local ao=ag.New(am,al.Window,al.Parent,function()
 if an then
@@ -33932,8 +33371,6 @@ az.ColorpickerFrame=d
 
 d.UIElements.Main.Size=UDim2.new(1,0,0,0)
 
-
-
 local f,g,h=az.Hue,az.Sat,az.Vib
 
 az.UIElements.Title=af("TextLabel",{
@@ -33956,10 +33393,6 @@ PaddingRight=UDim.new(0,az.TextPadding/2),
 PaddingBottom=UDim.new(0,az.TextPadding/2),
 }),
 })
-
-
-
-
 
 local i=af("Frame",{
 Size=UDim2.new(1,0,1,0),
@@ -34039,10 +33472,6 @@ FillDirection="Vertical",
 }),
 })
 
-
-
-
-
 local m=af("Frame",{
 BackgroundColor3=az.Default,
 Size=UDim2.fromScale(1,1),
@@ -34089,12 +33518,6 @@ NumberSequenceKeypoint.new(1.0,0.1),
 }),
 }),
 
-
-
-
-
-
-
 m,
 })
 
@@ -34122,12 +33545,6 @@ Parent=d.UIElements.Main,
 af("UICorner",{
 CornerRadius=UDim.new(0,8),
 }),
-
-
-
-
-
-
 
 aa.NewRoundFrame(8,"SquircleOutline",{
 ThemeTag={
@@ -34170,7 +33587,6 @@ Size=UDim2.new(0,14,0,14),
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0,0),
 Parent=i,
-
 
 BackgroundColor3=az.Default,
 },{
@@ -34258,11 +33674,6 @@ Padding=UDim.new(0,6),
 FillDirection="Horizontal",
 HorizontalAlignment="Right",
 }),
-
-
-
-
-
 
 })
 
@@ -34440,8 +33851,6 @@ local N=Color3.fromHSV(az.Hue,az.Sat,az.Vib)
 return{R=math.floor(N.r*255),G=math.floor(N.g*255),B=math.floor(N.b*255)}
 end
 
-
-
 local function clamp(N,O,P)
 return math.clamp(tonumber(N)or 0,O,P)
 end
@@ -34493,8 +33902,6 @@ az:Update(nil,az.Transparency)
 end
 end)
 end
-
-
 
 local function UpdateSatVib(N,O)
 local P=N.AbsolutePosition.X
@@ -34665,8 +34072,6 @@ IsShowed=false,
 }
 
 local ax=true
-
-
 
 aw.ColorpickerFrame=a.load'I'{
 Title=aw.Title,
@@ -34853,7 +34258,6 @@ TextColor3="Text",
 },
 FontFace=Font.new(aa.Font,av=="Title"and an.FontWeight or an.DescFontWeight),
 
-
 Text=au,
 Size=UDim2.new(1,0,0,0),
 TextWrapped=true,
@@ -34891,8 +34295,6 @@ ImageTransparency=not an.Box and 1 or nil,
 },{
 aa.NewRoundFrame(am.Window.ElementConfig.UICorner-1,"SquircleOutline",{
 Size=UDim2.new(1,0,1,0),
-
-
 
 ThemeTag={
 
@@ -34959,10 +34361,6 @@ VerticalAlignment="Top",
 }),
 })
 
-
-
-
-
 an.ElementFrame=au
 
 au.Outline.Top:GetPropertyChangedSignal"AbsoluteSize":Connect(function()
@@ -35004,13 +34402,6 @@ function an.Destroy(aw)
 for ax,ay in next,an.Elements do
 ay:Destroy()
 end
-
-
-
-
-
-
-
 
 au:Destroy()
 end
@@ -35102,13 +34493,6 @@ end)
 task.defer(function()
 if an.Expandable then
 
-
-
-
-
-
-
-
 au.Size=
 UDim2.new(au.Size.X.Scale,au.Size.X.Offset,0,au.Outline.Top.AbsoluteSize.Y/am.UIScale)
 au.AutomaticSize="None"
@@ -35180,17 +34564,6 @@ if an and an.Parent then
 an.Parent=al.Parent
 an.Size=UDim2.new(1,0,0,0)
 an.BackgroundTransparency=1
-
-
-
-
-
-
-
-
-
-
-
 
 local ao=ParseAspectRatio(am.AspectRatio)
 local ap
@@ -35291,8 +34664,6 @@ ao,
 al.UIScale,
 al.Tab
 )
-
-
 
 return am.__type,am
 end
@@ -35435,51 +34806,11 @@ ao.Elements,
 al.Window,
 al.WindUI,
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 nil,
 ao,
 al.UIScale,
 al.Tab
 )
-
-
 
 return am.__type,am
 end
@@ -35495,19 +34826,6 @@ local ai=a.load'j'
 local ak=ai.New
 
 local al={}
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function al.New(am,an:ConfigType__DARKLUA_TYPE_a)
 local ao={
@@ -35887,10 +35205,7 @@ local al=ak.New
 local am=a.load'H'.New
 local an=a.load'D'.New
 
-
-
 local ao={
-
 
 Tabs={},
 Containers={},
@@ -35940,14 +35255,6 @@ TabPaddingY=3+(Window.UIPadding/2),
 TitlePaddingY=0,
 }
 
-
-
-
-
-
-
-
-
 if ar.IconShape then
 ar.TabPaddingX=2+(Window.UIPadding/4)
 ar.TabPaddingY=2+(Window.UIPadding/4)
@@ -35979,18 +35286,6 @@ Position=UDim2.new(0.5,0,0.5,0),
 ImageTransparency=1,
 Name="Outline",
 },{
-
-
-
-
-
-
-
-
-
-
-
-
 
 }),
 ak.NewRoundFrame(ar.UICorner,"Squircle",{
@@ -36026,7 +35321,6 @@ BackgroundTransparency=1,
 },{
 al("UIPadding",{
 PaddingTop=UDim.new(0,ar.TitlePaddingY),
-
 
 PaddingBottom=UDim.new(0,ar.TitlePaddingY),
 }),
@@ -36089,18 +35383,6 @@ Name="Outline",
 },
 {
 
-
-
-
-
-
-
-
-
-
-
-
-
 }
 ),
 }
@@ -36118,9 +35400,6 @@ ak.Image(ar.Icon,ar.Icon..":"..ar.Title,0,Window.Folder,ar.__type,true,ar.IconTh
 av.Size=UDim2.new(0,16,0,16)
 av.ImageLabel.ImageTransparency=not ar.Locked and 0 or 0.7
 at=-30
-
-
-
 
 end
 
@@ -36148,10 +35427,6 @@ Padding=UDim.new(0,ar.Gap),
 HorizontalAlignment="Center",
 }),
 })
-
-
-
-
 
 ar.UIElements.ContainerFrameCanvas=al("Frame",{
 Size=UDim2.new(1,0,1,0),
@@ -36242,7 +35517,6 @@ local ax
 local ay
 local az=false
 
-
 if ar.Desc then
 ak.AddSignal(ar.UIElements.Main.InputBegan,function()
 az=true
@@ -36322,8 +35596,6 @@ end)
 return ar
 end
 
-
-
 local aA=a.load'af'
 
 aA.Load(
@@ -36402,16 +35674,6 @@ HorizontalAlignment="Center",
 FillDirection="Vertical",
 }),
 
-
-
-
-
-
-
-
-
-
-
 aB,
 ar.CustomEmptyPage.Title and al("TextLabel",{
 AutomaticSize="XY",
@@ -36436,10 +35698,6 @@ BackgroundTransparency=1,
 FontFace=Font.new(ak.Font,Enum.FontWeight.Regular),
 })or nil,
 })
-
-
-
-
 
 local d
 d=ak.AddSignal(ar.UIElements.ContainerFrame.ChildAdded,function()
@@ -36521,7 +35779,6 @@ end
 return ao end function a.ah()
 
 local aa={}
-
 
 local af=a.load'j'
 local ai=af.New
@@ -36638,7 +35895,6 @@ VerticalAlignment="Bottom",
 })
 })
 
-
 function ar.Tab(aw,ax)
 if not ar.Expandable then
 ar.Expandable=true
@@ -36691,11 +35947,8 @@ ar:Open()
 end)
 end
 
-
-
 return ar
 end
-
 
 return aa end function a.ai()
 return{
@@ -36824,13 +36077,6 @@ Size=UDim2.new(1,0,0,46),
 BackgroundTransparency=1,
 },{
 
-
-
-
-
-
-
-
 ak("Frame",{
 Size=UDim2.new(1,0,1,0),
 BackgroundTransparency=1,
@@ -36901,20 +36147,6 @@ Scale=0.9,
 }),
 av,
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 })
 
 local function CreateSearchTab(ax,ay,az,aA,aB,b)
@@ -36946,13 +36178,6 @@ ImageColor3="White",
 ImageTransparency=1,
 Name="Outline",
 },{
-
-
-
-
-
-
-
 
 ak("UIPadding",{
 PaddingTop=UDim.new(0,ap.Padding-2),
@@ -37050,8 +36275,6 @@ HorizontalAlignment="Right",
 }),
 })
 
-
-
 f.Main.Size=UDim2.new(
 1,
 0,
@@ -37146,11 +36369,6 @@ ap.MaxHeight
 )
 ),
 },Enum.EasingStyle.Quint,Enum.EasingDirection.InOut):Play()
-
-
-
-
-
 
 end)
 
@@ -37255,8 +36473,6 @@ end
 
 return af end function a.ak()
 
-
-
 local aa=(cloneref or clonereference or function(aa)
 return aa
 end)
@@ -37273,15 +36489,12 @@ local an=a.load'j'
 local ao=an.New
 local ap=an.Tween
 
-
 local aq=a.load'C'.New
 local ar=a.load's'.New
 local as=a.load'D'.New
 local at=a.load'E'
 
 local au=a.load'F'
-
-
 
 return function(av)
 local aw={
@@ -37453,14 +36666,6 @@ ZIndex=999,
 Active=false,
 })
 
-
-
-
-
-
-
-
-
 aw.UIElements.SideBar=ao("ScrollingFrame",{
 Size=UDim2.new(
 1,
@@ -37486,8 +36691,6 @@ Size=UDim2.new(1,0,0,0),
 Name="Frame",
 },{
 ao("UIPadding",{
-
-
 
 PaddingBottom=UDim.new(0,aw.UIPadding/2),
 }),
@@ -37549,7 +36752,6 @@ ImageColor3="PanelBackground",
 ImageTransparency="PanelBackgroundTransparency",
 },
 
-
 ZIndex=3,
 Name="Background",
 Visible=not aw.HidePanelBackground,
@@ -37585,12 +36787,6 @@ aw.IsPC=true
 else
 aw.IsPC=nil
 end
-
-
-
-
-
-
 
 local f
 if aw.User then
@@ -37794,8 +36990,6 @@ end
 return".png"
 end
 
-
-
 if typeof(aw.Background)=="string"and m then
 i=true
 
@@ -37803,10 +36997,6 @@ if string.find(m,"http")then
 local u=(aw.Folder or"Temp").."/assets/."..an.SanitizeFilename(m)..".webm"
 if not isfile(u)then
 local v,x=pcall(function()
-
-
-
-
 
 local v=game.HttpGet and game:HttpGet(m)
 or an.Request{
@@ -37996,9 +37186,6 @@ u,
 az,
 }),
 
-
-
-
 ay,
 aB,
 b,
@@ -38026,11 +37213,6 @@ BackgroundColor3=Color3.fromRGB(50,50,50),
 Name="Topbar",
 },{
 g,
-
-
-
-
-
 
 ao("Frame",{
 AutomaticSize="X",
@@ -38074,8 +37256,6 @@ AutomaticSize="Y",
 Visible=false,
 },{
 
-
-
 ao("ScrollingFrame",{
 Name="Holder",
 BackgroundTransparency=1,
@@ -38085,7 +37265,6 @@ ScrollingDirection="X",
 AutomaticCanvasSize="X",
 CanvasSize=UDim2.new(0,0,0,0),
 Size=UDim2.new(1,0,1,0),
-
 
 },{
 
@@ -38187,7 +37366,6 @@ and UDim2.new(0,aw.Topbar.Height-16,0,aw.Topbar.Height-16)
 or UDim2.new(0,14,0,14),
 LayoutOrder=G or 999,
 
-
 ZIndex=9999,
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
@@ -38198,17 +37376,6 @@ ImageColor3="Text",
 ImageTransparency=aw.Topbar.ButtonsType=="Default"and 1 or 0,
 },
 {
-
-
-
-
-
-
-
-
-
-
-
 
 M,
 ao("UIScale",{
@@ -38228,8 +37395,6 @@ LayoutOrder=G or 999,
 N,
 })
 
-
-
 aw.TopBarButtons[100-G]={
 Name=B,
 Object=O,
@@ -38243,7 +37408,6 @@ end)
 an.AddSignal(N.MouseEnter,function()
 if aw.Topbar.ButtonsType=="Default"then
 ap(N,0.15,{ImageTransparency=0.93}):Play()
-
 
 else
 
@@ -38272,7 +37436,6 @@ end)
 an.AddSignal(N.MouseLeave,function()
 if aw.Topbar.ButtonsType=="Default"then
 ap(N,0.1,{ImageTransparency=1}):Play()
-
 
 else
 
@@ -38320,8 +37483,6 @@ B.IconSize
 )
 end
 
-
-
 local A=an.Drag(
 aw.UIElements.Main,
 {aw.UIElements.Main.Main.Topbar,u.Frame},
@@ -38353,19 +37514,6 @@ B,
 })
 end
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 aw.OpenButtonMain=a.load'G'.New(aw)
 
 task.spawn(function()
@@ -38392,16 +37540,6 @@ x.Position=UDim2.new(0.5,0,0.5,0)
 x.AnchorPoint=Vector2.new(0.5,0.5)
 
 aw.OpenButtonMain:SetIcon(aw.Icon)
-
-
-
-
-
-
-
-
-
-
 
 else
 aw.OpenButtonMain:SetIcon(aw.Icon)
@@ -38519,27 +37657,6 @@ if aw.Close then
 aw:Close()
 end
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end,(aw.Topbar.ButtonsType=="Default"and 997 or 998),nil,Color3.fromHex"#F4C948")
 
 function aw.OnOpen(F,G)
@@ -38618,14 +37735,6 @@ if aw.OpenButtonMain and aw.IsOpenButtonEnabled then
 aw.OpenButtonMain:Visible(false)
 end
 
-
-
-
-
-
-
-
-
 ap(
 d,
 0.25,
@@ -38633,9 +37742,6 @@ d,
 Enum.EasingStyle.Quint,
 Enum.EasingDirection.Out
 ):Play()
-
-
-
 
 ap(
 u,
@@ -38659,8 +37765,6 @@ end
 
 aw.CanDropdown=true
 aw.UIElements.Main.Visible=true
-
-
 
 aw.UIElements.Main:WaitForChild"Main".Visible=true
 
@@ -38705,13 +37809,6 @@ ap(aw.UIElements.Main.Background,0.3,{
 ImageTransparency=1,
 },Enum.EasingStyle.Exponential,Enum.EasingDirection.InOut):Play()
 
-
-
-
-
-
-
-
 if l then
 if l:IsA"VideoFrame"then
 l.Visible=false
@@ -38722,9 +37819,6 @@ ImageTransparency=1,
 end
 end
 ap(d,0.25,{ImageTransparency=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
-
-
-
 
 ap(
 u,
@@ -38803,7 +37897,6 @@ aw.Transparent=G
 av.WindUI.Transparent=G
 
 aw.UIElements.Main.Background.ImageTransparency=G and av.WindUI.TransparencyValue or 0
-
 
 end
 
@@ -38899,7 +37992,6 @@ end
 
 if aw.OpenButtonMain and aw.OpenButtonMain.Button then
 an.AddSignal(aw.OpenButtonMain.Button.TextButton.MouseButton1Click,function()
-
 
 aw:Open()
 end)
@@ -39136,11 +38228,6 @@ LayoutOrder=4,
 },{
 S,
 
-
-
-
-
-
 })
 
 local U={}
@@ -39151,58 +38238,6 @@ ar(W.Title,W.Icon,W.Callback,W.Variant,T,O,true)
 table.insert(U,X)
 X.Size=UDim2.new(1,0,1,0)
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 O:Open()
 
@@ -39263,7 +38298,6 @@ aB.Active=true
 initialSize=aw.UIElements.Main.Size
 initialInputPosition=N.Position
 
-
 ap(az.ImageLabel,0.1,{ImageTransparency=0.35}):Play()
 
 an.AddSignal(N.Changed,function()
@@ -39276,7 +38310,6 @@ av.WindUI.CurrentInput=nil
 
 isResizing=false
 aB.Active=false
-
 
 ap(az.ImageLabel,0.17,{ImageTransparency=0.8}):Play()
 end
@@ -39342,8 +38375,6 @@ ap(az.ImageLabel,0.17,{ImageTransparency=0.8}):Play()
 end
 end)
 
-
-
 local N=0
 local O=0.4
 local P
@@ -39385,31 +38416,9 @@ P=S
 end
 end)
 
-
-
 if not aw.HideSearchBar then
 local R=a.load'aj'
 local S=false
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 local T=aq("Search","search",aw.UIElements.SideBarContainer,true)
 T.Size=UDim2.new(1,-aw.UIPadding/2,0,39)
@@ -39438,8 +38447,6 @@ aw.CanResize=false
 end)
 end
 
-
-
 function aw.DisableTopbarButtons(R,S)
 for T,U in next,S do
 for V,W in next,aw.TopBarButtons do
@@ -39449,32 +38456,6 @@ end
 end
 end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 return aw
 end end end
@@ -39527,9 +38508,6 @@ local ao=aa.GenerateGUID()
 
 an.InputBegan:Connect(function(ap,aq)
 
-
-
-
 task.defer(function()
 if
 ap.UserInputType==Enum.UserInputType.MouseButton1
@@ -39540,7 +38518,6 @@ return
 end
 
 aa.CurrentInput=ao
-
 
 end
 end)
@@ -39568,9 +38545,6 @@ local as=aa.Creator
 
 local at=as.New
 
-
-
-
 local au=a.load'z'
 
 local av=protectgui or(syn and syn.protect_gui)or function()end
@@ -39594,11 +38568,6 @@ DisplayOrder=-99999,
 at("Folder",{
 Name="Window",
 }),
-
-
-
-
-
 
 at("Folder",{
 Name="KeySystem",
@@ -39810,7 +38779,6 @@ local b=true
 
 local d=aa.Themes[aA.Theme or"Dark"]
 
-
 as.SetTheme(d)
 
 local f=gethwid or function()
@@ -39901,18 +38869,6 @@ aa.Window=h
 if aA.Acrylic then
 au.init()
 end
-
-
-
-
-
-
-
-
-
-
-
-
 
 return h
 end
