@@ -2,7 +2,21 @@
   "Items": [
     {
       "Title": "欢迎使用 XXOO",
-      "Content": "感谢使用 XXOO_Hub,有要更新的服务器可以投稿,也可以定制"
+      "Content": "感谢使用 XXOO_Hub，有要更新的服务器可以投稿，也可以定制"
+    }
+  ],
+  "KeyLinks": [
+    {
+      "Title": "密钥获取 1",
+      "Content": "点击按钮复制链接，在浏览器打开",
+      "Url": "https://loot-link.com/s?8tCtszmG",
+      "ButtonText": "复制链接 1"
+    },
+    {
+      "Title": "密钥获取 2",
+      "Content": "点击按钮复制链接，在浏览器打开",
+      "Url": "https://jnkie.com/get-key/xxoohub",
+      "ButtonText": "复制链接 2"
     }
   ]
 }
