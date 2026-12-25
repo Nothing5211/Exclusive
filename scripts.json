@@ -1,22 +1,35 @@
-[
-  {
-    "Id": "criminality",
-    "Name": "犯罪都市（Criminality）",
-    "Desc": "ESP + 自瞄（jnkie）",
-    "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy8yMGYyZWNmZjYyMWFiNTRmYWRlOTRjYzU1ZGVjY2ViY2YyNmM3NDRjNGRhYWE1ZWQyZTM1ZWNlMDg1NTg2ZDE0L2Rvd25sb2Fk",
-    "Type": "jnkie",
-    "Icon": "",
-    "PlaceId": 0,
-    "UniverseId": 1494262959
-  },
-  {
-    "Id": "urban",
-    "Name": "都市重载（urban）",
-    "Desc": "自瞄（jnkie）",
-    "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy82YjZkYTI5NjA3MjgzNjc2MGZjYWEwMjJkZWFkZTU3ZmFjNmEwMGJiYmIxZGU0OGNjYTVmYTk5MGRmMWQxMGJiL2Rvd25sb2Fk",
-    "Type": "jnkie",
-    "Icon": "",
-    "PlaceId": 0,
-    "UniverseId": 10769552054
-  }
-]
+{
+  "Scripts": [
+    {
+      "Id": "criminality",
+      "Name": "犯罪都市（Criminality）",
+      "Desc": "ESP + 自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy8yMGYyZWNmZjYyMWFiNTRmYWRlOTRjYzU1ZGVjY2ViY2YyNmM3NDRjNGRhYWE1ZWQyZTM1ZWNlMDg1NTg2ZDE0L2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 1494262959
+    },
+    {
+      "Id": "urban",
+      "Name": "都市重载（urban）",
+      "Desc": "自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy82YjZkYTI5NjA3MjgzNjc2MGZjYWEwMjJkZWFkZTU3ZmFjNmEwMGJiYmIxZGU0OGNjYTVmYTk5MGRmMWQxMGJiL2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 10769552054
+    }
+  ],
+  "Notices": [
+    {
+      "Title": "犯罪都市（Criminality）",
+      "Desc": "ESP + 自瞄 · 犯罪率"
+    },
+    {
+      "Title": "都市重载（urban）",
+      "Desc": "射线自瞄 · 掩体判断"
+    }
+  ],
+  "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
+}
