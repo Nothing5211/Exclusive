@@ -19,6 +19,16 @@
       "Icon": "",
       "PlaceId": 0,
       "UniverseId": 10769552054
+    },
+    {
+      "Id": "wanted",
+      "Name": "通缉（Wanted）",
+      "Desc": "ESP + 自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy80NTg2OGE4YTQzYjYzNTFkOTE1ZTdjNTNlZWNmZTNmNDIwYzJlNzRkMDZkMjQ2NjQzMzVmZGIzYzI4MTY3YTU3L2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 4987856151
     }
   ],
   "Notices": [
@@ -29,6 +39,10 @@
     {
       "Title": "都市重载（urban）",
       "Desc": "射线自瞄 · 掩体判断"
+    },
+    {
+      "Title": "通缉（Wanted）",
+      "Desc": "透视 + 静默自瞄 · 通缉令"
     }
   ],
   "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
