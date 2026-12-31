@@ -39,6 +39,16 @@
       "Icon": "",
       "PlaceId": 0,
       "UniverseId": 3365661357
+    },
+    {
+      "Id": "guildwars",
+      "Name": "公会战争（Guild Wars）",
+      "Desc": "ESP + 自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy9mNjFiNTdhMDc5MGNhMmVmMTQyMGE2ZTkyYzkxYjNlZDFjNDJjZTVhZTY0ZTM1ZGY2ODllZjMxOGRmNGY4ODM5L2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 10773075885
     }
   ],
   "Notices": [
@@ -57,6 +67,10 @@
     {
       "Title": "通缉（Wanted）",
       "Desc": "透视 + 静默自瞄 · 新增地堡密码"
+    },
+    {
+      "Title": "公会战争（Guild Wars）",
+      "Desc": "平滑自瞄（防隔墙） + 玩家/人机透视"
     }
   ],
   "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
