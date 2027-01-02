@@ -73,7 +73,7 @@
     {
       "Id": "ttk",
       "Name": "TTK",
-      "Desc": "透视 + 热能 + 自瞄（jnkie）",
+      "Desc": "透视 + 热能 + 自瞄（jnkie）+扣1绘制特饮大78",
       "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy9iMWQ0MzEyMmZhNGVhZTUxZThlM2NhMmE2MDJjNjk0MjdjN2UxNGVhNGI3ZTRhODkzZDRkNDNlMThmZjI1YjkzL2Rvd25sb2Fk",
       "Type": "jnkie",
       "Icon": "",
@@ -112,7 +112,7 @@
     },
     {
       "Title": "TTK",
-      "Desc": "热能透视 / 自瞄 / 弹道预判"
+      "Desc": "热能透视 / 自瞄 / 弹道预判 / 绘制特饮大78"
     }
   ],
   "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
