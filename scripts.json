@@ -69,6 +69,16 @@
       "Icon": "",
       "PlaceId": 0,
       "UniverseId": 6726637224
+    },
+    {
+      "Id": "ttk",
+      "Name": "TTK",
+      "Desc": "透视 + 热能 + 自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy9iMWQ0MzEyMmZhNGVhZTUxZThlM2NhMmE2MDJjNjk0MjdjN2UxNGVhNGI3ZTRhODkzZDRkNDNlMThmZjI1YjkzL2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 10090256806
     }
   ],
   "Notices": [
@@ -99,6 +109,10 @@
     {
       "Title": "街头生活重制版",
       "Desc": "透视 + 骨骼 + 预判自瞄"
+    },
+    {
+      "Title": "TTK",
+      "Desc": "热能透视 / 自瞄 / 弹道预判"
     }
   ],
   "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
