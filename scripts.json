@@ -59,6 +59,16 @@
       "Icon": "",
       "PlaceId": 0,
       "UniverseId": 5750914919
+    },
+    {
+      "Id": "streetlife",
+      "Name": "街头生活重制版",
+      "Desc": "ESP + 自瞄（jnkie）",
+      "Url": "b64:aHR0cHM6Ly9hcGkuam5raWUuY29tL2FwaS92MS9sdWFzY3JpcHRzL3B1YmxpYy9mMmI5M2FlMzMzNTM0OGY1YWFiZGEzYjNmODk1NGUyNmM4ZTM4YWIyM2FjNzY2N2I3YzFiOGNkNjEwMjgwZTJiL2Rvd25sb2Fk",
+      "Type": "jnkie",
+      "Icon": "",
+      "PlaceId": 0,
+      "UniverseId": 6726637224
     }
   ],
   "Notices": [
@@ -85,6 +95,10 @@
     {
       "Title": "菲什（Fisch）",
       "Desc": "自动钓鱼（完美蓄力） · 鱼群/宝箱/商人透视"
+    },
+    {
+      "Title": "街头生活重制版",
+      "Desc": "透视 + 骨骼 + 预判自瞄"
     }
   ],
   "NoticesUrl": "https://raw.githubusercontent.com/Nothing5211/Exclusive/main/notices.json"
